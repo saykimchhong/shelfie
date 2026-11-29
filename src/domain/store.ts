@@ -5,9 +5,9 @@ import { shopTypeSchema } from "./shop";
 import { isValidSlug } from "./slug";
 import { themeSchema } from "./theme";
 
-// Order = order shown in the UI: English/USD first, then Cambodia, Sri Lanka, Thailand.
+// Order = order shown in the UI: English/USD first, then Cambodia, Sri Lanka, Thailand, India.
 // Keep both lists in sync with validStore() in firestore.rules.
-export const CURRENCIES = ["USD", "KHR", "LKR", "THB"] as const;
+export const CURRENCIES = ["USD", "KHR", "LKR", "THB", "INR"] as const;
 export const currencySchema = z.enum(CURRENCIES);
 export type Currency = z.infer<typeof currencySchema>;
 
@@ -17,6 +17,7 @@ export const PAYMENT_QR_NAME: Record<Currency, string> = {
   KHR: "KHQR",
   LKR: "LankaQR",
   THB: "PromptPay",
+  INR: "UPI",
 };
 
 // Main language printed on the seller's labels — steers Gemini's localName.

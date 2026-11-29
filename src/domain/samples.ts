@@ -206,6 +206,7 @@ const PRICE_STEP: Record<Currency, { rate: number; step: number }> = {
   KHR: { rate: 4100, step: 100 },
   LKR: { rate: 300, step: 10 },
   THB: { rate: 36, step: 1 },
+  INR: { rate: 93, step: 5 },
 };
 
 export function samplePrice(usd: number, currency: Currency): number {

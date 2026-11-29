@@ -5,13 +5,14 @@ import { CURRENCIES, type Currency } from "./store";
 export type Rates = Record<Currency, number>;
 
 // For when today's rates can't be fetched (as of November 2026).
-export const FALLBACK_RATES: Rates = { USD: 1, KHR: 4100, LKR: 330, THB: 34 };
+export const FALLBACK_RATES: Rates = { USD: 1, KHR: 4100, LKR: 330, THB: 34, INR: 93 };
 
 export const ratesSchema = z.object({
   USD: z.number().positive(),
   KHR: z.number().positive(),
   LKR: z.number().positive(),
   THB: z.number().positive(),
+  INR: z.number().positive(),
 });
 
 // A fetched rate this far from the usual one is a broken feed, not the market.
@@ -28,8 +29,8 @@ export function saneRates(fetched: Partial<Record<Currency, unknown>>): Rates {
   return { ...rates, USD: 1 };
 }
 
-// The smallest step shops price in: nobody charges ฿53.37 or 6,148៛.
-const SMALLEST_STEP: Record<Currency, number> = { USD: 0.05, KHR: 100, LKR: 5, THB: 1 };
+// The smallest step shops price in: nobody charges ฿53.37, 6,148៛ or ₹44.50.
+const SMALLEST_STEP: Record<Currency, number> = { USD: 0.05, KHR: 100, LKR: 5, THB: 1, INR: 1 };
 
 // Rounds like a shopkeeper would: three leading digits, never finer than the
 // currency's smallest step, and never down to nothing.

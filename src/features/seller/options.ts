@@ -9,6 +9,7 @@ export const CURRENCY_OPTIONS: readonly SegmentedOption<Currency>[] = [
   { value: "KHR", label: "៛ KHR", ariaLabel: "Cambodian riel" },
   { value: "LKR", label: "Rs LKR", ariaLabel: "Sri Lankan rupee" },
   { value: "THB", label: "฿ THB", ariaLabel: "Thai baht" },
+  { value: "INR", label: "₹ INR", ariaLabel: "Indian rupee" },
 ];
 
 export const CURRENCY_NAMES: Record<Currency, string> = {
@@ -16,6 +17,7 @@ export const CURRENCY_NAMES: Record<Currency, string> = {
   KHR: "Cambodian riel",
   LKR: "Sri Lankan rupees",
   THB: "Thai baht",
+  INR: "Indian rupees",
 };
 
 export const LABEL_LANGUAGE_OPTIONS: readonly SegmentedOption<LabelLanguage>[] = [
@@ -53,4 +55,5 @@ export const PHONE_PLACEHOLDER: Record<Currency, string> = {
   KHR: "+855 12 345 678",
   LKR: "+94 77 123 4567",
   THB: "+66 81 234 5678",
+  INR: "+91 98765 43210",
 };

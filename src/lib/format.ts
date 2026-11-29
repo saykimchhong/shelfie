@@ -6,9 +6,10 @@ const CURRENCY_LOCALE: Record<Currency, string> = {
   KHR: "km-KH",
   LKR: "en-LK",
   THB: "th-TH",
+  INR: "en-IN",
 };
 
-// $4,000 · 4,000៛ · Rs 4,000 · ฿4,000
+// $4,000 · 4,000៛ · Rs 4,000 · ฿4,000 · ₹4,000 (₹1,20,000: Indian lakh grouping)
 export function formatPrice(amount: number, currency: Currency): string {
   return new Intl.NumberFormat(CURRENCY_LOCALE[currency], {
     style: "currency",
