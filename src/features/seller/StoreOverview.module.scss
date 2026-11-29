@@ -4,6 +4,27 @@
   overflow: hidden;
 }
 
+// Same badge as Edit store and the shop page, at dashboard size.
+.logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--brand-solid);
+  color: var(--on-brand);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.logoImage {
+  object-fit: cover;
+}
+
 .identity {
   flex: 1;
   min-width: 0;

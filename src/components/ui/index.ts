@@ -6,6 +6,7 @@ export { Checkbox, type CheckboxProps } from "./Checkbox/Checkbox";
 export { ConfirmSheet, type ConfirmSheetProps } from "./ConfirmSheet/ConfirmSheet";
 export { Container, type ContainerProps } from "./Container/Container";
 export { EmptyState, type EmptyStateProps } from "./EmptyState/EmptyState";
+export { PageHeader, type PageHeaderProps } from "./PageHeader/PageHeader";
 export { Segmented, type SegmentedOption, type SegmentedProps } from "./Segmented/Segmented";
 export { Select, type SelectOption, type SelectProps } from "./Select/Select";
 export { Sheet, type SheetProps } from "./Sheet/Sheet";

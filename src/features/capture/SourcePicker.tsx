@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { Reveal } from "@/components/motion/Reveal";
-import { Button, Segmented, Stack, Text, TextArea } from "@/components/ui";
+import { Button, PageHeader, Segmented, Stack, TextArea } from "@/components/ui";
 import { MAX_CAPTURE_PHOTOS, MAX_CAPTURE_TEXT, type CaptureSource } from "@/domain/extraction";
 import type { Product } from "@/domain/product";
 import { ShelfPicker, type CaptureTarget } from "./ShelfPicker";
@@ -49,11 +49,7 @@ export function SourcePicker({ products, target, onTarget, source, onSource, onV
   const restock = target.mode === "restock";
   return (
     <Stack gap={6}>
-      <Reveal>
-        <Text as="h1" size="3xl">
-          {TITLES[target.mode][source]}
-        </Text>
-      </Reveal>
+      <PageHeader title={TITLES[target.mode][source]} />
 
       <Reveal delay={0.04}>
         <Segmented label="Read from" options={SOURCE_OPTIONS} value={source} onChange={onSource} />

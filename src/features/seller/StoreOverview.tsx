@@ -1,11 +1,12 @@
 "use client";
 
 import { ChevronRight, ExternalLink, ListX, MessageCircle, PackagePlus, Palette, Plus, Trash2 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Reveal, Stagger } from "@/components/motion/Reveal";
+import { ThemeScope } from "@/components/theme/ThemeScope";
 import {
-  Avatar,
   Badge,
   Button,
   ButtonLink,
@@ -20,8 +21,9 @@ import {
 import { unitOf, type Product } from "@/domain/product";
 import { shelvesOf } from "@/domain/shelf";
 import type { Store } from "@/domain/store";
+import { DEFAULT_THEME } from "@/domain/theme";
 import { removeImage } from "@/features/media";
-import { pluralize } from "@/lib/format";
+import { initials, pluralize } from "@/lib/format";
 import { storeUrl, storeUrlLabel } from "@/lib/site";
 import { deleteAllProducts, updateProduct, updateStore, useProducts, useRefreshStorefront } from "./data";
 import { ProductEditor } from "./ProductEditor";
@@ -69,7 +71,14 @@ export function StoreOverview({ store }: { store: Store }) {
         <Surface tone="brand" padding="lg" radius="xl" className={styles.hero}>
           <Stack gap={4}>
             <Stack direction="row" align="center" gap={3}>
-              <Avatar name={store.name} src={store.logoUrl} size={56} />
+              {/* The shop's badge as customers see it: its logo, or initials in its own colour. */}
+              <ThemeScope accent={(store.theme ?? DEFAULT_THEME).accent} className={styles.logo} aria-hidden>
+                {store.logoUrl ? (
+                  <Image src={store.logoUrl} alt="" fill sizes="56px" className={styles.logoImage} />
+                ) : (
+                  initials(store.name)
+                )}
+              </ThemeScope>
               <Stack gap={1} className={styles.identity}>
                 <Text as="h1" size="2xl" clamp={2}>
                   {store.name}

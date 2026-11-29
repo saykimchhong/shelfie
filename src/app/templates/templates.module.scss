@@ -22,7 +22,7 @@
 .controls {
   display: grid;
   gap: var(--space-5);
-  max-width: 720px;
+  max-width: var(--column);
   margin-inline: auto;
 
   > * {

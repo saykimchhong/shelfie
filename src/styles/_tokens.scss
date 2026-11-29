@@ -33,6 +33,7 @@ $theme-light: (
   accent: #0f9f8e,
   accent-soft: #d4f4ee,
   accent-text: #0b7366,
+  on-accent: #ffffff,
   sun: #f5b52e,
   sun-soft: #fff1cc,
   berry: #d6336c,
@@ -71,6 +72,7 @@ $theme-dark: (
   accent: #3ccfbc,
   accent-soft: #123b36,
   accent-text: #3ccfbc,
+  on-accent: #06201c,
   sun: #ffc94d,
   sun-soft: #3d2f10,
   berry: #ff6b9a,
@@ -130,6 +132,8 @@ $scales: (
   dur-slow: 360ms,
 
   container: 1120px,
+  // One column of app content (seller screens, templates, chat).
+  column: 720px,
   gutter: clamp(1rem, 0.6rem + 2vw, 2rem),
   topbar-h: 64px,
 );
