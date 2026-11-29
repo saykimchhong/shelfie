@@ -32,7 +32,7 @@ const optionsSchema = z.array(z.string().trim().min(1).max(OPTION_VALUE_MAX)).ma
 export const productSchema = z.object({
   id: z.string(),
   name: z.string().trim().min(1).max(120),
-  // Name as printed on the label in Khmer / Sinhala / Tamil / Thai, when there is one.
+  // Name as printed on the label in Khmer / Sinhala / Tamil / Thai / Hindi, when there is one.
   localName: z.string().trim().max(120).optional(),
   // null = the seller hasn't set a price yet; storefront shows "Ask".
   price: z.number().nonnegative().nullable(),

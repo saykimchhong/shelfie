@@ -6,7 +6,7 @@
   color-scheme: light;
 
   --font-stack: var(--font-sans), var(--font-khmer), var(--font-sinhala), var(--font-tamil), var(--font-thai),
-    system-ui, sans-serif;
+    var(--font-devanagari), system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {

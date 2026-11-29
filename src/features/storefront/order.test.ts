@@ -109,6 +109,19 @@ describe("the message's language", () => {
     ]);
   });
 
+  it("is written in Hindi for a Hindi shop, with plain digits in the date", () => {
+    const hindiShop: PublicStore = { ...store, currency: "USD", labelLanguage: "hi", shopType: "food", fulfillment: "pickup" };
+    const saturday = { ...DEFAULT_CHOICE, when: "later" as const, at: "2025-11-15T12:30" };
+    const lines = [{ key: "a", product: { ...rice, price: 2, unit: "kg" as const }, quantity: 1.5 }];
+    expect(message(summarizeOrder(hindiShop, lines, saturday, { now }).whatsappHref).split("\n")).toEqual([
+      "नमस्ते Kamal Stores! मुझे यह ऑर्डर करना है:",
+      "• 1.5 किलो × Rice ($3)",
+      "कुल: $3",
+      "दुकान से आकर लेना है।",
+      "कब: शनि, 15 नव॰ 12:30 बजे",
+    ]);
+  });
+
   it("stays English for shops labelled in English", () => {
     expect(message(summarizeOrder(store, [{ key: rice.id, product: rice, quantity: 1 }]).whatsappHref)).toMatch(/^Hi Kamal Stores! I'd like to order:/);
   });
