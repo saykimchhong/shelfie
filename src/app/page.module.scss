@@ -66,7 +66,8 @@
   // Tapping one shows the example shop below in that language.
   button {
     min-height: 40px;
-    padding: 0 var(--space-4);
+    // Six languages fit on one line on a 360px phone.
+    padding: 0 var(--space-3);
     border-radius: var(--radius-full);
     background: var(--surface-1);
     color: var(--fg-muted);
@@ -74,6 +75,10 @@
     font-weight: 700;
     cursor: pointer;
     @include pressable;
+
+    @include up(sm) {
+      padding: 0 var(--space-4);
+    }
 
     @include hover {
       background: var(--surface-2);
