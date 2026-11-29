@@ -28,6 +28,11 @@ export function readShelf(agents: ShelfAgents, context: ShelfContext, report: Re
       summarize: (output) => summarizeWatch(output, context.source),
     });
 
+    // Not a shop: return nothing, so a restock can't mark the whole shelf
+    // missing and no later step spends a model call on it.
+    const offTopic = watch.offTopic?.trim();
+    if (offTopic) return { products: [], offTopic };
+
     const pricing = await step("priceMatcher", () => run<Pricing>(createPriceMatcher(), watch), {
       summarize: summarizePricing,
     });
@@ -80,6 +85,7 @@ function stepper(report: ReportStep) {
 }
 
 function summarizeWatch(watch: Watch, source: ShelfContext["source"]): string {
+  if (watch.offTopic?.trim()) return "Doesn't look like a shop";
   const verb = !source || source === "video" ? "heard" : "read";
   return `Found ${pluralize(watch.products.length, "product")}, ${verb} ${pluralize(watch.prices.length, "price")}`;
 }

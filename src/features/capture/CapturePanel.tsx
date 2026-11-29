@@ -35,6 +35,7 @@ import { requestExtraction, type CaptureInput } from "./api";
 import { isSavable, toProductInput, toProductUpdate, type Draft } from "./drafts";
 import { mergeShelf, toKnownProducts, type Missing } from "./merge";
 import { MergeReview } from "./MergeReview";
+import { offTopicMessage } from "./offTopic";
 import { PhotoStep, type PhotoActions } from "./PhotoStep";
 import type { CaptureTarget } from "./ShelfPicker";
 import { SavedScreen } from "./SavedScreen";
@@ -113,6 +114,8 @@ function Capture({ store, products }: { store: Store; products: Product[] }) {
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [missing, setMissing] = useState<Missing[]>([]);
   const [provider, setProvider] = useState<ExtractionResponse["provider"] | null>(null);
+  // What the AI saw instead of a shop ("a cartoon"), or null.
+  const [offTopic, setOffTopic] = useState<string | null>(null);
   // Each agent's progress while the video is read, for the activity feed.
   const [steps, setSteps] = useState<AgentEvent[]>([]);
   // 0–1 while a video over the upload cap is made smaller first; null otherwise.
@@ -206,6 +209,12 @@ function Capture({ store, products }: { store: Store; products: Product[] }) {
         onStep: (event) => setSteps((current) => [...current, event]),
         onShrink: setShrinking,
       });
+      if (result.offTopic) {
+        // Nothing to compare: a restock mustn't list the whole shelf as missing.
+        setOffTopic(result.offTopic);
+        setPhase("review");
+        return;
+      }
       const merge = mergeShelf(result.products, shelfProducts, {
         shopUnit: store.priceUnit,
         restock,
@@ -293,6 +302,7 @@ function Capture({ store, products }: { store: Store; products: Product[] }) {
     setMissing([]);
     setShelf(EMPTY_SHELF);
     setProvider(null);
+    setOffTopic(null);
     setPhase("pick");
   }
 
@@ -320,8 +330,8 @@ function Capture({ store, products }: { store: Store; products: Product[] }) {
   }
 
   const shown: CaptureSource = preview?.source ?? source;
-  const nothingSeen = drafts.length === 0 && missing.length === 0;
-  const upToDate = !nothingSeen && newDrafts.length === 0 && updateDrafts.length === 0 && missing.length === 0;
+  const nothingSeen = !offTopic && drafts.length === 0 && missing.length === 0;
+  const upToDate = !offTopic && !nothingSeen && newDrafts.length === 0 && updateDrafts.length === 0 && missing.length === 0;
 
   return (
     <>
@@ -350,6 +360,16 @@ function Capture({ store, products }: { store: Store; products: Product[] }) {
 
           {phase === "reading" && preview ? <Reading preview={preview} steps={steps} shrinking={shrinking} /> : null}
 
+          {phase === "review" && offTopic ? (
+            <EmptyState
+              tone="sun"
+              icon={<ScanEye />}
+              title="This doesn't look like a shop"
+              description={offTopicMessage(offTopic, shown)}
+              action={<Button icon={<RotateCcw />} onClick={reset}>Try again</Button>}
+            />
+          ) : null}
+
           {phase === "review" && nothingSeen ? (
             <EmptyState
               tone="sun"
@@ -370,7 +390,7 @@ function Capture({ store, products }: { store: Store; products: Product[] }) {
             />
           ) : null}
 
-          {phase === "review" && !nothingSeen && !upToDate ? (
+          {phase === "review" && !offTopic && !nothingSeen && !upToDate ? (
             <Stack gap={5}>
               <Stack direction="row" align="center" gap={3} wrap>
                 <Text as="h1" size="2xl">

@@ -86,6 +86,28 @@ describe("readShelf on the recorded shoe store", () => {
     expect(events.filter(({ status }) => status === "running").every(({ ms }) => ms === undefined)).toBe(true);
   });
 
+  it("stops after the Watcher when the video isn't a shop", async () => {
+    const known = [{ id: "p0", name: watch.products[0].name, price: 80 }];
+    const cartoon = { ...watch, offTopic: "a cartoon" };
+    const events: AgentEvent[] = [];
+    const extraction = await readShelf(
+      { watcher: replayWatcher(cartoon), shelfMatcher: failing },
+      { currency, known },
+      (event) => events.push(event),
+    );
+
+    // Nothing listed, even what the Watcher wrongly picked out, and no later
+    // step runs: a restock can't list the whole shelf as missing.
+    expect(extractionSchema.parse(extraction)).toEqual({ products: [], offTopic: "a cartoon" });
+    expect(statuses(events)).toEqual(["watcher:running", "watcher:done"]);
+    expect(events[1].summary).toBe("Doesn't look like a shop");
+  });
+
+  it("treats a blank offTopic as a shop", async () => {
+    const { products } = await read({ watcher: replayWatcher({ ...watch, offTopic: " " }) });
+    expect(products).toHaveLength(watch.products.length);
+  });
+
   it("fails the run when the Watcher fails", async () => {
     const events: AgentEvent[] = [];
     const brokenWatcher = new FunctionNode("watcher", () => {

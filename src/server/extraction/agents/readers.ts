@@ -6,7 +6,7 @@ import { PRICE_UNIT_GUIDE, PRICE_UNITS } from "@/domain/product";
 import { aboutShop } from "@/domain/shop";
 import { LANGUAGE_NAMES } from "@/domain/store";
 import { geminiModel } from "@/server/adk";
-import type { Watch, WatcherSettings } from "./watcher";
+import { offTopicField, type Watch, type WatcherSettings } from "./watcher";
 
 // Photo reader and List reader: the Watcher's stand-ins for photos and typed
 // lists. Both return a Watch, so every later step is the same. Their
@@ -23,6 +23,7 @@ const productFields = {
 };
 
 const photoReadSchema = z.object({
+  offTopic: offTopicField,
   products: z.array(
     z.object({
       ...productFields,
@@ -60,7 +61,8 @@ ${aboutShop(shopType)}List every distinct product for sale.
 - price is only a price written for that product (tag, shelf label, menu or list line), as a number in ${currency}. Never guess.
 - unit is chosen product by product: one shop often mixes things sold each, by the kg and by the bunch.
 - Ignore people, hands, furniture and anything not for sale.
-- Keep the order: photo by photo, top to bottom, left to right.`;
+- Keep the order: photo by photo, top to bottom, left to right.
+- If no photo shows a real product for sale, menu or price list (a cartoon, a selfie, a screenshot of something else), set offTopic to what they show and list no products.`;
 }
 
 function listInstruction({ currency, labelLanguage, shopType }: WatcherSettings): string {
@@ -138,7 +140,7 @@ export function photosToWatch(read: PhotoRead, photoCount: number): Watch {
       note: null,
     };
   });
-  return { products, prices: writtenPrices(read.products, products) };
+  return { offTopic: read.offTopic ?? null, products, prices: writtenPrices(read.products, products) };
 }
 
 export function listToWatch(read: ListRead): Watch {

@@ -45,7 +45,19 @@ export const heardPriceSchema = z.object({
     .describe("Index in products of the item this price is for. null if it is unclear."),
 });
 
+// Set when nothing in the video or photos is for sale (a cartoon, a selfie…),
+// so the app can say so instead of listing whatever the AI saw. Optional so
+// the photo/list readers and saved recordings don't have to set it.
+export const offTopicField = z
+  .string()
+  .nullable()
+  .optional()
+  .describe(
+    'null for any shop, stall, shelf, menu or price list, however messy or dark. Only when nothing shown is a real product for sale: what it shows instead, in a few English words, e.g. "a cartoon" or "a person talking".',
+  );
+
 export const watchSchema = z.object({
+  offTopic: offTopicField,
   products: z.array(watchedProductSchema),
   prices: z.array(heardPriceSchema),
 });
@@ -62,6 +74,8 @@ function instruction({ currency, labelLanguage, shopType }: WatcherSettings): st
   const language = LANGUAGE_NAMES[labelLanguage];
   return `You catalogue the products in a small shop from a video the owner recorded on their phone.
 ${aboutShop(shopType)}The owner walks past one shelf and may say prices out loud, often mixing ${language} and English, with numbers in either language.
+
+First, check it is a shop. If nothing in the video is a real product for sale (a TV show, cartoon, film, game, selfie, screen recording, or a street or room with nothing on sale), set offTopic to what it shows and return no products or prices. A shaky, dark or cluttered shelf is still a shop: then offTopic is null.
 
 Products: list every distinct product for sale that is visible.
 - Labels are mostly in ${language}. Copy local-script names exactly as printed into localName.
