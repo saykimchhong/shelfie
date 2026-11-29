@@ -99,11 +99,40 @@
   // blur would be recomputed on every scroll frame.
   background: color-mix(in oklab, var(--bg-raised) 94%, transparent);
   @include elevation(3);
+  // Phones get smaller buttons (below), measured against the bar itself.
+  container-type: inline-size;
 }
 
 .primary {
   flex: 1;
   max-width: 320px;
+
+  // When room runs out, a long label ("Add 12 · save 15 changes") wraps onto
+  // two lines instead of pushing the button off the screen.
+  span {
+    white-space: normal;
+    line-height: 1.15;
+    text-align: center;
+  }
+}
+
+// A phone-width bar: smaller buttons, and Back shrinks to its arrow, so the
+// save button's label fits on one line from 320px up.
+@container (width < 400px) {
+  .actions .primary,
+  .actions .secondary {
+    padding: 0 var(--space-4);
+    font-size: var(--text-md);
+  }
+
+  .actions .back {
+    width: var(--btn-h);
+    padding: 0;
+
+    span {
+      @include visually-hidden;
+    }
+  }
 }
 
 // Reading screen: on phones the clip shrinks so every agent row fits on screen;

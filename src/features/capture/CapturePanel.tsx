@@ -408,7 +408,7 @@ function Capture({ store, products }: { store: Store; products: Product[] }) {
               ) : null}
 
               <ActionBar>
-                <Button variant="ghost" icon={<RotateCcw />} onClick={reset} disabled={saving}>
+                <Button variant="ghost" icon={<RotateCcw />} className={styles.secondary} onClick={reset} disabled={saving}>
                   Retake
                 </Button>
                 {adding.length > 0 ? (
@@ -442,7 +442,13 @@ function Capture({ store, products }: { store: Store; products: Product[] }) {
                 </Text>
               ) : null}
               <ActionBar>
-                <Button variant="ghost" icon={<ArrowLeft />} onClick={() => setPhase("review")} disabled={saving}>
+                <Button
+                  variant="ghost"
+                  icon={<ArrowLeft />}
+                  className={styles.back}
+                  onClick={() => setPhase("review")}
+                  disabled={saving}
+                >
                   Back
                 </Button>
                 <Button
