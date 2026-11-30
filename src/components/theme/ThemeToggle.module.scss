@@ -1,0 +1,36 @@
+@use "styles" as *;
+
+@mixin dark-icon {
+  .moon {
+    display: none;
+  }
+
+  .sun {
+    display: block;
+  }
+}
+
+// A 44px tap area around the 36px button.
+.toggle {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+}
+
+.sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-icon;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include dark-icon;
+}

@@ -7,7 +7,10 @@ import {
   Noto_Sans_Thai,
   Plus_Jakarta_Sans,
 } from "next/font/google";
+import { Suspense } from "react";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { ThemeSync } from "@/components/theme/ThemeSync";
+import { THEME_BG, THEME_SCRIPT } from "@/lib/appTheme";
 import { site } from "@/lib/site";
 import "@/styles/globals.scss";
 
@@ -34,8 +37,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fff8f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#17110e" },
+    { media: "(prefers-color-scheme: light)", color: THEME_BG.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_BG.dark },
   ],
   viewportFit: "cover",
 };
@@ -45,8 +48,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${sans.variable} ${khmer.variable} ${sinhala.variable} ${tamil.variable} ${thai.variable} ${devanagari.variable}`}
+      // THEME_SCRIPT sets data-theme before React loads.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
+        <Suspense>
+          <ThemeSync />
+        </Suspense>
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

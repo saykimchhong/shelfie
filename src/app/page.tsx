@@ -1,6 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Reveal } from "@/components/motion/Reveal";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { ButtonLink, Container, Text } from "@/components/ui";
 import { DemoLanguageProvider, DemoShop, HowItWorks, LanguageChips, PhotoStrip, SiteFooter } from "@/features/landing";
 import { exampleFruitStall } from "@/features/landing/exampleShop";
@@ -20,9 +21,12 @@ export default function Home() {
     <div className={styles.page}>
       <Container as="header" className={styles.nav}>
         <Logo />
-        <ButtonLink href="/login" variant="soft" size="sm">
-          Sign in
-        </ButtonLink>
+        <div className={styles.navActions}>
+          <ThemeToggle />
+          <ButtonLink href="/login" variant="soft" size="sm">
+            Sign in
+          </ButtonLink>
+        </div>
       </Container>
 
       <DemoLanguageProvider>

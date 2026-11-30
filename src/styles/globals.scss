@@ -21,6 +21,11 @@
   color-scheme: dark;
 }
 
+// Every color flips at once, instead of buttons fading after the page.
+:root[data-theme-switching] * {
+  transition: none !important;
+}
+
 *,
 *::before,
 *::after {

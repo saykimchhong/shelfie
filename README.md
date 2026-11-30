@@ -225,7 +225,7 @@ The goal is **plain and clear for people new to apps**. Many sellers are using a
 
 - **No borders.** Separate things with surface tint (`--surface-1/2`), spacing and soft shadows (`@include elevation(1–3)`).
 - **Tokens only.** Use `var(--brand)`, `var(--space-4)`, `var(--radius-lg)` and so on. Raw hex is reserved for third-party brand colors such as the WhatsApp green. Every module starts with `@use "styles" as *;` to get the mixins and breakpoints.
-- **Light and dark** come for free from the tokens. Check both.
+- **Light and dark** come for free from the tokens. Check both. App pages follow the device until someone uses the switch (landing header, account menu), then remember it on that device; shops never do (`src/lib/appTheme.ts`).
 - **Mobile first:** `@include up(md) { … }`. Sellers and buyers are mostly on phones.
 - **Words with icons.** Every action a seller takes says what it does ("Clean photo", "Sign out", "On sale"); icon-only is for the universal few, like × to close. One short sentence at most in empty states, and visual pickers (`Segmented`) over dropdowns.
 - **No decoration that says nothing.** No gradient blobs, glows, gradient text or sparkle icons. The one exception is the landing page's AI step (How it works, step 2), whose sparkle bursts into stars when it's reached. AI features are named by what they do for the seller, not "AI". Where a picture helps, draw the real thing (`src/components/illustrations`), flat and in tokens.

@@ -1,7 +1,9 @@
 "use client";
 
-import { LogOut } from "lucide-react";
+import clsx from "clsx";
+import { LogOut, Moon } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { toggleAppTheme, useAppTheme } from "@/components/theme/useAppTheme";
 import { Avatar } from "@/components/ui";
 import { useAuth, useSignedInUser } from "@/features/auth";
 import styles from "./AccountMenu.module.scss";
@@ -11,6 +13,7 @@ import styles from "./AccountMenu.module.scss";
 export function AccountMenu() {
   const user = useSignedInUser();
   const { signOut } = useAuth();
+  const dark = useAppTheme() === "dark";
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -49,6 +52,11 @@ export function AccountMenu() {
             <strong>{user.name}</strong>
             {user.email ? <span>{user.email}</span> : null}
           </div>
+          <button type="button" role="menuitemcheckbox" aria-checked={dark} className={styles.item} onClick={toggleAppTheme}>
+            <Moon aria-hidden />
+            Dark mode
+            <span className={clsx(styles.track, dark && styles.on)} aria-hidden />
+          </button>
           <button type="button" role="menuitem" className={styles.item} onClick={signOut}>
             <LogOut aria-hidden />
             Sign out
