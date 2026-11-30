@@ -16,7 +16,7 @@ import { shopTypeOf } from "@/domain/shop";
 import { ORDER_NOTE_MAX } from "@/lib/contact";
 import { formatPrice } from "@/lib/format";
 import type { Words } from "@/lib/words";
-import { perUnitText, productNames, variantText } from "./labels";
+import { perUnitText, productNames, productTitle, variantText } from "./labels";
 import { useLanguage, useWords } from "./language";
 import type { CartLine, FulfillmentChoice, OrderSummary } from "./order";
 import { OrderButtons } from "./OrderButtons";
@@ -54,7 +54,7 @@ export function CartSheet({
   onSent: () => void;
 }) {
   const type = shopTypeOf(store);
-  const { language, shopLanguage, words } = useLanguage();
+  const { language, shopLanguage, sharedNames, words } = useLanguage();
   const noteHint = type.noteHint ? (words.noteHint[store.shopType ?? "shop"] ?? type.noteHint) : null;
   return (
     <Sheet
@@ -79,7 +79,7 @@ export function CartSheet({
       <ul className={styles.lines}>
         <AnimatePresence initial={false} mode="popLayout">
           {lines.map(({ key, product, quantity, note, variant }) => {
-            const { name } = productNames(product, language, shopLanguage);
+            const name = productTitle(productNames(product, language, shopLanguage, sharedNames));
             return (
             <motion.li
               key={key}

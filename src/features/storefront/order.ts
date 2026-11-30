@@ -10,7 +10,7 @@ import {
 import { lineLink, orderMessage, whatsappLink } from "@/lib/contact";
 import { formatPrice } from "@/lib/format";
 import { wordsFor, type Words } from "@/lib/words";
-import { productNames, variantText } from "./labels";
+import { productNames, productTitle, variantText } from "./labels";
 
 // One line per product, size and colour.
 export type CartLine = { key: string; product: Product; quantity: number; variant?: Variant; note?: string };
@@ -120,7 +120,11 @@ export function summarizeOrder(
   store: PublicStore,
   lines: CartLine[],
   choice: FulfillmentChoice = DEFAULT_CHOICE,
-  { now, closed = false }: { now?: Date; closed?: boolean } = {},
+  {
+    now,
+    closed = false,
+    sharedNames,
+  }: { now?: Date; closed?: boolean; sharedNames?: ReadonlySet<string> } = {},
 ): OrderSummary {
   // A weighed item is one item, however many kilos.
   const count = lines.reduce(
@@ -134,7 +138,8 @@ export function summarizeOrder(
   const method = orderMethod(store.fulfillment ?? DEFAULT_FULFILLMENT, choice.method);
   const words = wordsFor(store.labelLanguage);
   // The seller reads the order in the shop's language, names included.
-  const name = (product: Product) => productNames(product, store.labelLanguage, store.labelLanguage).name;
+  const name = (product: Product) =>
+    productTitle(productNames(product, store.labelLanguage, store.labelLanguage, sharedNames));
 
   const message = orderMessage({
     storeName: store.name,

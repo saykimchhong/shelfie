@@ -20,6 +20,9 @@ export const CURRENCY_NAMES: Record<Currency, string> = {
   INR: "Indian rupees",
 };
 
+// What the shop's language does, under its picker.
+export const SHOP_LANGUAGE_HINT = "Product names, categories and your shop page are in this language. Customers can still switch to English.";
+
 export const LABEL_LANGUAGE_OPTIONS: readonly SegmentedOption<LabelLanguage>[] = [
   { value: "en", label: "EN", ariaLabel: "English" },
   { value: "km", label: "ខ្មែរ", ariaLabel: "Khmer" },

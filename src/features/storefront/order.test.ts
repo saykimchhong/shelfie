@@ -134,6 +134,13 @@ describe("the message's language", () => {
     expect(text).not.toContain("Green Chillies");
   });
 
+  it("keeps the English name beside a shop name several products share", () => {
+    const sinhalaShop: PublicStore = { ...store, labelLanguage: "si" };
+    const green = { ...rice, id: "g", name: "Beaded Flower Ring Green", localName: "පබළු මුද්ද" };
+    const text = message(summarizeOrder(sinhalaShop, [{ key: "g", product: green, quantity: 1 }], DEFAULT_CHOICE, { sharedNames: new Set(["පබළු මුද්ද"]) }).whatsappHref);
+    expect(text).toContain("× පබළු මුද්ද (Beaded Flower Ring Green)");
+  });
+
   it("stays English for shops labelled in English", () => {
     expect(message(summarizeOrder(store, [{ key: rice.id, product: rice, quantity: 1 }]).whatsappHref)).toMatch(/^Hi Kamal Stores! I'd like to order:/);
   });
