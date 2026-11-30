@@ -2,6 +2,7 @@ import "server-only";
 import { LlmAgent } from "@google/adk";
 import { createPartFromBase64, createUserContent, type Part, type ThinkingLevel } from "@google/genai";
 import { z } from "zod";
+import { localNamesGuide } from "@/domain/naming";
 import { PRICE_UNIT_GUIDE, PRICE_UNITS } from "@/domain/product";
 import { aboutShop, type ShopType } from "@/domain/shop";
 import { LANGUAGE_NAMES, type Currency, type LabelLanguage } from "@/domain/store";
@@ -38,7 +39,7 @@ export const readerSchema = z.object({
       localName: z
         .string()
         .nullable()
-        .describe("update: the new label-language name, only when renamed. add: the name in the label language."),
+        .describe("update: the new name in the shop's language, only when renamed. add: its name in the shop's language, as the instructions say."),
       price: z.number().nullable().describe("The new price, only when said."),
       unit: z
         .enum(PRICE_UNITS)
@@ -68,7 +69,7 @@ ${aboutShop(shopType)}The shop's products are listed, numbered, with their real 
 
 Changes. You save nothing yourself: the app shows your changes to the owner, who saves them with a button. "Waiting changes" are ones from earlier in this chat that the owner hasn't saved yet. Return only what this message adds or corrects. Waiting changes stay as they are unless you correct or cancel them.
 - update: a listed product changes. Fill only what the owner asked to change (name, localName, price, unit, inStock) and leave the rest null. Naming a product to point at it is not a rename.
-- add: a product that isn't listed. Give its name in English, localName in ${language} when said, its price when said, and always its unit.
+- add: a product that isn't listed. Give its name in English, its localName (see "Names" below), its price when said, and always its unit.
 - remove: the owner stops selling a listed product. Sold out is not remove: it is update with inStock false.
 - cancel: the owner takes back a waiting change ("no, leave the Coke", "forget that one"). Give the product's number, or the name of a waiting new product. A correction is not a cancel: "no, make it 30" is an update with the new price.
 - Match products by meaning: names may be short, misspelled, translated or said differently.
@@ -78,8 +79,10 @@ Changes. You save nothing yourself: the app shows your changes to the owner, who
 - When a name fits more than one listed product ("Coke" with both a bottle and a can listed), or you are not sure, don't guess and don't change them all: return no change for it and ask which one in reply, naming the choices. When the owner then answers, make the change they first asked for. A plural or "all" ("all the Cokes") does mean every one.
 - Never invent changes the owner didn't ask for. When a product already has the value asked for, return no change and say so.
 
+Names, for add only (update changes localName only when the owner renames): ${localNamesGuide(labelLanguage, { categories: false })}
+
 Reply. Always write one, in short plain words. No markdown.
-- Write in the language of the owner's latest message, whatever the shop's label language is: English gets English, ${language} gets ${language}.
+- Write in the language of the owner's latest message, whatever the shop's language is: English gets English, ${language} gets ${language}.
 - Call products by their listed names. Never mention their numbers.
 - A question: answer from the product list (what is sold out, a price, what has no price, how many products, the cheapest). Put each product on its own line, at most 12, then say how many more there are.
 - Changes: say in one short line what is ready, and ask the owner to check it and tap "Save" (keep that button name in English). Don't repeat every detail, the app shows the list. Nothing is changed until the owner saves, so say "ready", never "changed", "updated", "done" or "saved".

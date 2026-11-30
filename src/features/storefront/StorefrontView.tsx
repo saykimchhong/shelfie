@@ -17,7 +17,7 @@ import type { LabelLanguage, PublicStore } from "@/domain/store";
 import { DEFAULT_THEME, type Template } from "@/domain/theme";
 import { initials } from "@/lib/format";
 import { isDarkColor } from "@/lib/palette";
-import { categoriesOf, categoryKey } from "./categories";
+import { categoriesOf, categoryKey, categoryLabel } from "./categories";
 import { hoursLabel } from "./labels";
 import { LanguageProvider, usePageLanguage, useWords } from "./language";
 import { LanguagePicker } from "./LanguagePicker";
@@ -58,6 +58,7 @@ export function StorefrontView({ store, products, embedded, startIn }: Storefron
   // closes. A new id per opening starts each choice fresh.
   const [choosing, setChoosing] = useState<{ product: Product; open: boolean; id: number } | null>(null);
   const hours = useOpenState(store.hours, store.timeZone);
+  // The picked category's key.
   const [category, setCategory] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const type = shopTypeOf(store);
@@ -67,7 +68,7 @@ export function StorefrontView({ store, products, embedded, startIn }: Storefron
   const searchable = showsSearch(products.length, type.manyItems);
   const searched = searchable && query.trim() ? products.filter((product) => matchesSearch(product, query)) : products;
   const visible = category
-    ? searched.filter((product) => product.category && categoryKey(product.category) === categoryKey(category))
+    ? searched.filter((product) => product.category && categoryKey(product.category) === category)
     : searched;
   // Menu and shelves show every product in sections; their chips jump to one.
   const sectioned = theme.template === "menu" || theme.template === "shelves";
@@ -178,17 +179,20 @@ export function StorefrontView({ store, products, embedded, startIn }: Storefron
         ) : !sectioned && categories.length > 1 ? (
           <nav className={styles.chips} aria-label={words.categories}>
             {[null, ...categories].map((value) => {
-              const active = value === category;
+              const key = value?.key ?? null;
+              const active = key === category;
               return (
                 <button
-                  key={value ?? "all"}
+                  key={key ?? "all"}
                   type="button"
                   aria-pressed={active}
                   className={clsx(styles.chip, active && styles.chipActive)}
-                  onClick={() => setCategory(value)}
+                  onClick={() => setCategory(key)}
                 >
                   {active ? <motion.span layoutId={chipId} className={styles.chipThumb} /> : null}
-                  <span className={styles.chipLabel}>{value ?? words.all}</span>
+                  <span className={styles.chipLabel}>
+                    {value ? categoryLabel(value, language, pageLanguage.shopLanguage) : words.all}
+                  </span>
                 </button>
               );
             })}

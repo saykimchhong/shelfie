@@ -10,7 +10,7 @@ import {
 import { lineLink, orderMessage, whatsappLink } from "@/lib/contact";
 import { formatPrice } from "@/lib/format";
 import { wordsFor, type Words } from "@/lib/words";
-import { variantText } from "./labels";
+import { productNames, variantText } from "./labels";
 
 // One line per product, size and colour.
 export type CartLine = { key: string; product: Product; quantity: number; variant?: Variant; note?: string };
@@ -133,11 +133,13 @@ export function summarizeOrder(
   const total = subtotal > 0 ? `${price(subtotal)}${hasUnpriced ? "+" : ""}` : null;
   const method = orderMethod(store.fulfillment ?? DEFAULT_FULFILLMENT, choice.method);
   const words = wordsFor(store.labelLanguage);
+  // The seller reads the order in the shop's language, names included.
+  const name = (product: Product) => productNames(product, store.labelLanguage, store.labelLanguage).name;
 
   const message = orderMessage({
     storeName: store.name,
     lines: lines.map((line) => ({
-      name: line.variant ? `${line.product.name} (${variantText(line.variant, words)})` : line.product.name,
+      name: line.variant ? `${name(line.product)} (${variantText(line.variant, words)})` : name(line.product),
       quantity: line.quantity,
       unit: unitOf(line.product, store.priceUnit),
       lineTotal: line.product.price === null ? null : line.product.price * line.quantity,

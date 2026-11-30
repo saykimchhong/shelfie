@@ -32,13 +32,16 @@ const optionsSchema = z.array(z.string().trim().min(1).max(OPTION_VALUE_MAX)).ma
 export const productSchema = z.object({
   id: z.string(),
   name: z.string().trim().min(1).max(120),
-  // Name as printed on the label in Khmer / Sinhala / Tamil / Thai / Hindi, when there is one.
+  // Name in the shop's language (Khmer / Sinhala / Tamil / Thai / Hindi): as
+  // printed on the label, or the everyday name. See src/domain/naming.ts.
   localName: z.string().trim().max(120).optional(),
   // null = the seller hasn't set a price yet; storefront shows "Ask".
   price: z.number().nonnegative().nullable(),
   // Missing → the shop's default unit (see unitOf).
   unit: priceUnitSchema.optional(),
   category: z.string().trim().max(40).optional(),
+  // The category in the shop's language. Keep in sync with firestore.rules.
+  localCategory: z.string().trim().max(40).optional(),
   // The shelf or section it sits on, e.g. "Drinks". One video covers one shelf,
   // so restocking a shelf only touches that shelf's products.
   shelf: z.string().trim().max(SHELF_NAME_MAX).optional(),
@@ -60,6 +63,7 @@ export const productInputSchema = productSchema.pick({
   price: true,
   unit: true,
   category: true,
+  localCategory: true,
   shelf: true,
   inStock: true,
   imageUrl: true,

@@ -29,6 +29,10 @@ describe("matchesSearch", () => {
     expect(matchesSearch(product("Fish Sauce", { localName: "ទឹកត្រី" }), "ត្រី")).toBe(true);
   });
 
+  it("finds a category in the shop's language", () => {
+    expect(matchesSearch(product("Beaded Bracelet", { category: "Jewellery", localCategory: "ආභරණ" }), "ආභරණ")).toBe(true);
+  });
+
   it("shows everything for an empty search", () => {
     expect(matchesSearch(rice, "   ")).toBe(true);
   });

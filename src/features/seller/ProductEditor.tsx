@@ -12,7 +12,7 @@ import {
   type ProductInput,
 } from "@/domain/product";
 import { canonicalShelf } from "@/domain/shelf";
-import type { Store } from "@/domain/store";
+import { LANGUAGE_NAMES, type Store } from "@/domain/store";
 import { generateProductPhoto, removeImage, saveProductImage, urlToBlob, useObjectUrl } from "@/features/media";
 import { addProducts, deleteProduct, updateProduct, useRefreshStorefront } from "./data";
 import { PRICE_UNIT_OPTIONS } from "./options";
@@ -66,6 +66,7 @@ function EditorForm({
   const [price, setPrice] = useState(product?.price != null ? String(product.price) : "");
   const [unit, setUnit] = useState<PriceUnit>(unitOf(product ?? {}, store.priceUnit));
   const [category, setCategory] = useState(product?.category ?? "");
+  const [localCategory, setLocalCategory] = useState(product?.localCategory ?? "");
   const [shelf, setShelf] = useState(product?.shelf ?? "");
   const [inStock, setInStock] = useState(product?.inStock ?? true);
   const [sizes, setSizes] = useState(product?.sizes?.join(", ") ?? "");
@@ -116,6 +117,7 @@ function EditorForm({
         // Same as the shop's default → follow it (so changing the default moves it too).
         unit,
         category: category.trim() || undefined,
+        localCategory: localCategory.trim() || undefined,
         shelf: canonicalShelf(shelf, shelves) || undefined,
         inStock,
         // Empty → undefined, which removes them.
@@ -205,6 +207,13 @@ function EditorForm({
         />
         <TextField label="Category" value={category} onChange={(event) => setCategory(event.target.value)} />
       </div>
+      {store.labelLanguage !== "en" ? (
+        <TextField
+          label={`Category in ${LANGUAGE_NAMES[store.labelLanguage]}`}
+          value={localCategory}
+          onChange={(event) => setLocalCategory(event.target.value)}
+        />
+      ) : null}
       <Segmented label="Price per" options={PRICE_UNIT_OPTIONS} value={unit} onChange={setUnit} />
       {showOptions ? (
         <div className={styles.pair}>

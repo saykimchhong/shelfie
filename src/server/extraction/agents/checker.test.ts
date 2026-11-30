@@ -7,6 +7,7 @@ const priced = (name: string, extra: Partial<PricedProduct> = {}): PricedProduct
   name,
   localName: null,
   category: "Shoes",
+  localCategory: null,
   unit: "each",
   firstSeenSeconds: 0,
   lastSeenSeconds: 4,

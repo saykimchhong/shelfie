@@ -122,6 +122,18 @@ describe("the message's language", () => {
     ]);
   });
 
+  it("names products in the shop's language, else in English", () => {
+    const sinhalaShop: PublicStore = { ...store, labelLanguage: "si" };
+    const lines = [
+      { key: "a", product: { ...rice, id: "a", name: "Green Chillies", localName: "අමු මිරිස්" }, quantity: 1 },
+      { key: "b", product: { ...rice, id: "b", name: "Applied Nutrition Amino Fuel" }, quantity: 1 },
+    ];
+    const text = message(summarizeOrder(sinhalaShop, lines).whatsappHref);
+    expect(text).toContain("× අමු මිරිස්");
+    expect(text).toContain("× Applied Nutrition Amino Fuel");
+    expect(text).not.toContain("Green Chillies");
+  });
+
   it("stays English for shops labelled in English", () => {
     expect(message(summarizeOrder(store, [{ key: rice.id, product: rice, quantity: 1 }]).whatsappHref)).toMatch(/^Hi Kamal Stores! I'd like to order:/);
   });

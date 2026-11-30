@@ -3,6 +3,7 @@ import { FunctionNode, LlmAgent } from "@google/adk";
 import { createUserContent, type ThinkingLevel } from "@google/genai";
 import { z } from "zod";
 import type { FrameBox } from "@/domain/extraction";
+import { localNamesGuide } from "@/domain/naming";
 import { PRICE_UNIT_GUIDE, PRICE_UNITS } from "@/domain/product";
 import { aboutShop, type ShopType } from "@/domain/shop";
 import { LANGUAGE_NAMES, type Currency, type LabelLanguage } from "@/domain/store";
@@ -13,11 +14,9 @@ import { uploadVideo } from "@/server/gemini";
 // descriptions are part of the prompt.
 export const watchedProductSchema = z.object({
   name: z.string().describe("Short English name a customer would search for: brand + product + size if visible."),
-  localName: z
-    .string()
-    .nullable()
-    .describe("Name exactly as printed on the label in Khmer, Sinhala, Tamil or Thai script. null if none."),
+  localName: z.string().nullable().describe("Its name in the shop's language, as the instructions say. null if none."),
   category: z.string().nullable().describe("One or two English words, e.g. Rice, Snacks, Shoes."),
+  localCategory: z.string().nullable().describe("Its category in the shop's language, as the instructions say."),
   unit: z.enum(PRICE_UNITS).describe(PRICE_UNIT_GUIDE),
   firstSeenSeconds: z.number().describe("Seconds from the start when the product first appears."),
   lastSeenSeconds: z.number().describe("Seconds from the start when the product was last on screen."),
@@ -64,7 +63,7 @@ function instruction({ currency, labelLanguage, shopType }: WatcherSettings): st
 ${aboutShop(shopType)}The owner walks past one shelf and may say prices out loud, often mixing ${language} and English, with numbers in either language.
 
 Products: list every distinct product for sale that is visible.
-- Labels are mostly in ${language}. Copy local-script names exactly as printed into localName.
+- name is a short English name, even when the owner speaks ${language}.
 - The same product seen more than once is one item. Different sizes, colours or flavours are separate items.
 - Ignore people, hands, furniture and anything that is not for sale.
 - Keep the order in which products first appear.
@@ -73,7 +72,9 @@ Products: list every distinct product for sale that is visible.
 Prices: list every price the owner says, in ${currency}.
 - Record when it is said and the words as said.
 - Set product to the item it is for: usually the one on screen or pointed at while it is said.
-- Never guess or invent a price. A product with no price said simply has no entry.`;
+- Never guess or invent a price. A product with no price said simply has no entry.
+
+${localNamesGuide(labelLanguage)}`;
 }
 
 export type WatcherOptions = {

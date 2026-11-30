@@ -86,6 +86,8 @@ service cloud.firestore {
         && data.position is number
         && validUnit(data, 'unit')
         && (!('shelf' in data) || (data.shelf is string && data.shelf.size() <= 40))
+        // Category in the shop's language (src/domain/product.ts).
+        && (!('localCategory' in data) || (data.localCategory is string && data.localCategory.size() <= 40))
         // Sizes and colours (src/domain/product.ts OPTIONS_MAX).
         && (!('sizes' in data) || (data.sizes is list && data.sizes.size() <= 20))
         && (!('colors' in data) || (data.colors is list && data.colors.size() <= 20))

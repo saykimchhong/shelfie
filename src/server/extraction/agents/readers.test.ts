@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { pairPrices } from "./price-matcher";
-import { listToWatch, localOnly, photosToWatch, type PhotoRead } from "./readers";
+import { listToWatch, photosToWatch, type PhotoRead } from "./readers";
 
 const photoProduct = (name: string, photo: number, price: number | null, box: number[] | null = [100, 100, 500, 400]) => ({
   name,
   localName: null,
   category: null,
+  localCategory: null,
   unit: "each" as const,
   photo,
   box,
@@ -36,9 +37,9 @@ describe("listToWatch", () => {
   it("keeps the owner's order and skips impossible prices", () => {
     const watch = listToWatch({
       products: [
-        { name: "Coke 1.5L", localName: null, category: null, unit: "each", price: 25 },
-        { name: "Toothpaste", localName: null, category: null, unit: "each", price: null },
-        { name: "Soap", localName: null, category: null, unit: "kg", price: -3 },
+        { name: "Coke 1.5L", localName: null, category: null, localCategory: null, unit: "each", price: 25 },
+        { name: "Toothpaste", localName: null, category: null, localCategory: null, unit: "each", price: null },
+        { name: "Soap", localName: null, category: null, localCategory: null, unit: "kg", price: -3 },
       ],
     });
 
@@ -53,22 +54,13 @@ describe("listToWatch", () => {
   it("keeps each product's own unit", () => {
     const list = listToWatch({
       products: [
-        { name: "Rice", localName: null, category: null, unit: "kg", price: 45 },
-        { name: "Mint", localName: null, category: null, unit: "bunch", price: 10 },
+        { name: "Rice", localName: null, category: null, localCategory: null, unit: "kg", price: 45 },
+        { name: "Mint", localName: null, category: null, localCategory: null, unit: "bunch", price: 10 },
       ],
     });
     expect(list.products.map((product) => product.unit)).toEqual(["kg", "bunch"]);
 
     const photos = photosToWatch({ products: [{ ...photoProduct("Mango", 1, 60), unit: "kg" }] }, 1);
     expect(photos.products[0].unit).toBe("kg");
-  });
-});
-
-describe("localOnly", () => {
-  it("keeps names in a local script and drops English copies", () => {
-    expect(localOnly(" น้ำปลา ")).toBe("น้ำปลา");
-    expect(localOnly("ស្ករ")).toBe("ស្ករ");
-    expect(localOnly("Mama Tom Yum Noodles")).toBeNull();
-    expect(localOnly(null)).toBeNull();
   });
 });

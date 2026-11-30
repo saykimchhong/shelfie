@@ -27,6 +27,7 @@ export type Draft = {
   // What the price is for: the AI's pick for a new product, a known one's own.
   unit: PriceUnit;
   category: string | null;
+  localCategory: string | null;
   confidence: number;
   // Why the AI wants a second look, e.g. "Price not said".
   note: string | null;
@@ -55,6 +56,7 @@ export function toDraft(item: ExtractedProduct, index: number, known?: Product, 
     price: price === null ? "" : String(price),
     unit: unitOf(known ?? item, shopUnit),
     category: item.category,
+    localCategory: item.localCategory ?? known?.localCategory ?? null,
     confidence: item.confidence,
     note: item.note,
     seenAtSeconds: item.seenAtSeconds,
@@ -85,6 +87,7 @@ export function toProductInput(draft: Draft, imageUrl: string | undefined, shelf
     price: parsePrice(draft.price),
     unit: draft.unit,
     category: draft.category?.trim() || undefined,
+    localCategory: draft.localCategory?.trim() || undefined,
     shelf: shelf || undefined,
     inStock: true,
     imageUrl,
