@@ -15,6 +15,17 @@ export function productNames(
   return { name: product.name, other: local || undefined };
 }
 
+// What a customer can read a shop in: its own language and English.
+export function readableIn(shopLanguage: LabelLanguage): LabelLanguage[] {
+  return shopLanguage === "en" ? ["en"] : [shopLanguage, "en"];
+}
+
+// The customer's saved choice when this shop offers it, else the shop's own.
+// The choice is kept for every shop, so it may be another shop's language.
+export function openingLanguage(saved: LabelLanguage | null, shopLanguage: LabelLanguage): LabelLanguage {
+  return saved && readableIn(shopLanguage).includes(saved) ? saved : shopLanguage;
+}
+
 // "Open · until 21:00", "Closed · opens tomorrow 07:00", in the page's language.
 export function hoursLabel(state: OpenState, words: Words): string {
   if (state.open) return state.allDay || !state.time ? words.open24 : words.openUntil(state.time);

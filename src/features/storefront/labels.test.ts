@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { openState, type OpeningHours } from "@/domain/hours";
 import { wordsFor } from "@/lib/words";
-import { hoursLabel, perUnitText, productNames, variantText } from "./labels";
+import { hoursLabel, openingLanguage, perUnitText, productNames, readableIn, variantText } from "./labels";
 
 describe("productNames", () => {
   const rice = { name: "Jasmine Rice", localName: "ข้าวหอมมะลิ" };
@@ -60,5 +60,25 @@ describe("variantText and perUnitText", () => {
     expect(perUnitText("each", wordsFor("th"))).toBe("");
     expect(perUnitText("kg", wordsFor("en"))).toBe(" / kg");
     expect(perUnitText("bunch", wordsFor("th"))).toBe(" / กำ");
+  });
+});
+
+describe("readableIn", () => {
+  it("offers the shop's language and English, and nothing to pick for English shops", () => {
+    expect(readableIn("si")).toEqual(["si", "en"]);
+    expect(readableIn("en")).toEqual(["en"]);
+  });
+});
+
+describe("openingLanguage", () => {
+  it("keeps the customer's saved choice when the shop offers it", () => {
+    expect(openingLanguage("en", "si")).toBe("en");
+    expect(openingLanguage("si", "si")).toBe("si");
+  });
+
+  it("opens in the shop's language when the saved choice is another shop's", () => {
+    expect(openingLanguage("th", "si")).toBe("si");
+    expect(openingLanguage("ta", "en")).toBe("en");
+    expect(openingLanguage(null, "si")).toBe("si");
   });
 });

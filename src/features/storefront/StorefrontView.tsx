@@ -18,7 +18,7 @@ import { DEFAULT_THEME, type Template } from "@/domain/theme";
 import { initials } from "@/lib/format";
 import { isDarkColor } from "@/lib/palette";
 import { categoriesOf, categoryKey, categoryLabel } from "./categories";
-import { hoursLabel } from "./labels";
+import { hoursLabel, readableIn } from "./labels";
 import { LanguageProvider, usePageLanguage, useWords } from "./language";
 import { LanguagePicker } from "./LanguagePicker";
 import { OptionSheet } from "./OptionSheet";
@@ -47,6 +47,8 @@ export function StorefrontView({ store, products, embedded, startIn }: Storefron
   // The customer's saved language, else the shop's. Previews don't save it.
   const [pageLanguage, setLanguage] = usePageLanguage(store.labelLanguage, !embedded, startIn);
   const { language, words } = pageLanguage;
+  // The shop's language and English, plus the one a preview opened in.
+  const languages = [...new Set([...readableIn(store.labelLanguage), language])];
   useBrowserChrome(embedded ? undefined : theme.background);
   const chipId = useId();
   const sectionId = useId();
@@ -113,9 +115,11 @@ export function StorefrontView({ store, products, embedded, startIn }: Storefron
       lang={language}
     >
       <header className={styles.banner}>
-        <div className={styles.language}>
-          <LanguagePicker language={language} onChange={setLanguage} label={words.language} />
-        </div>
+        {languages.length > 1 ? (
+          <div className={styles.language}>
+            <LanguagePicker language={language} languages={languages} onChange={setLanguage} label={words.language} />
+          </div>
+        ) : null}
         <Container className={styles.header}>
           <span className={styles.avatar} aria-hidden>
             {store.logoUrl ? (
