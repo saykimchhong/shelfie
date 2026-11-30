@@ -250,6 +250,30 @@ export async function deleteAllProducts(slug: string): Promise<string[]> {
   });
 }
 
+// Deletes a shop for good: every product, then the shop itself, so its link
+// is free again. Returns the photo URLs (products, logo, payment QR) so the
+// caller can delete the files too.
+export async function deleteStore(store: Pick<Store, "slug" | "logoUrl" | "paymentQrUrl">): Promise<string[]> {
+  const photos = await deleteAllProducts(store.slug);
+  await deleteDoc(storeRef(store.slug));
+  return [...photos, store.logoUrl, store.paymentQrUrl].filter((url): url is string => Boolean(url));
+}
+
+// Every shop the seller owns, read fresh from the server, deleted. For
+// deleting the account, so nothing is left behind.
+export async function deleteStoresOf(ownerId: string): Promise<string[]> {
+  const stores = await getDocsFromServer(query(storesRef(), where("ownerId", "==", ownerId)));
+  const photos: string[] = [];
+  // Raw fields, so a shop that no longer parses is deleted too.
+  const url = (value: unknown) => (typeof value === "string" ? value : undefined);
+  for (const store of stores.docs) {
+    photos.push(
+      ...(await deleteStore({ slug: store.id, logoUrl: url(store.get("logoUrl")), paymentQrUrl: url(store.get("paymentQrUrl")) })),
+    );
+  }
+  return photos;
+}
+
 // Call after any write that should show up on the public storefront.
 export function useRefreshStorefront(): (slug: string) => Promise<void> {
   const { getIdToken } = useAuth();

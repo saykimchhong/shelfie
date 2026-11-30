@@ -69,7 +69,21 @@ export function saveStorePaymentQr(owner: PhotoOwner, image: Blob): Promise<stri
 // deleted). Best effort: a leftover file costs almost nothing, so failures are
 // only logged. Inline photos live in the doc and need nothing.
 export function removeImage(url: string | undefined): void {
+  void deleteImage(url);
+}
+
+// The same, awaited: for deleting a shop or account, where the files must go
+// while the seller is still signed in (Storage only lets the owner delete).
+export async function removeImages(urls: readonly string[]): Promise<void> {
+  await Promise.all(urls.map(deleteImage));
+}
+
+async function deleteImage(url: string | undefined): Promise<void> {
   const storage = clientStorage();
   if (!storage || !url?.startsWith(STORAGE_HOST)) return;
-  deleteObject(ref(storage, url)).catch((error) => console.warn("Couldn't delete old photo", error));
+  try {
+    await deleteObject(ref(storage, url));
+  } catch (error) {
+    console.warn("Couldn't delete old photo", error);
+  }
 }
