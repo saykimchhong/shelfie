@@ -97,11 +97,13 @@ export function CreateStoreForm() {
 
           <TextField
             label="Link"
-            prefix={storeUrlLabel("")}
+            // The full address is long (the hosting URL), so it goes under
+            // the field: as a prefix it left no room to type.
+            prefix="/"
             value={slug}
             onChange={(event) => setCustomSlug(sanitizeSlugInput(event.target.value))}
             error={errors.slug}
-            hint={name && !slug ? "Type a link using English letters" : undefined}
+            hint={name && !slug ? "Type a link using English letters" : storeUrlLabel(slug || "your-shop")}
             autoCapitalize="none"
             spellCheck={false}
           />
