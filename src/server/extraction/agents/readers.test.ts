@@ -26,6 +26,11 @@ describe("photosToWatch", () => {
     expect(pairPrices(watch).products.map((product) => product.price)).toEqual([35, null]);
   });
 
+  it("passes on what the photos show when they aren't of a shop", () => {
+    expect(photosToWatch({ offTopic: "a selfie", products: [] }, 1).offTopic).toBe("a selfie");
+    expect(photosToWatch({ products: [] }, 1).offTopic).toBeNull();
+  });
+
   it("drops the box when the photo number doesn't exist", () => {
     const watch = photosToWatch({ products: [photoProduct("Soap", 7, 10)] }, 2);
     expect(watch.products[0]).toMatchObject({ clearestSeconds: 0, box: null });

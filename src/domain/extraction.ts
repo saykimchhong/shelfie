@@ -35,6 +35,9 @@ export const extractedProductSchema = z.object({
 
 export const extractionSchema = z.object({
   products: z.array(extractedProductSchema),
+  // What the AI saw instead when the video or photos aren't of things for
+  // sale ("a cartoon"). Then products is empty and nothing is compared.
+  offTopic: z.string().nullable().optional(),
 });
 
 export type ExtractedProduct = z.infer<typeof extractedProductSchema>;
