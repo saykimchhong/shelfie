@@ -60,7 +60,7 @@ service cloud.firestore {
     function validStore(data) {
       return data.keys().hasAll(['slug', 'ownerId', 'name', 'currency', 'labelLanguage', 'contact', 'published'])
         && data.name is string && data.name.size() > 0 && data.name.size() <= 80
-        && data.currency in ['USD', 'KHR', 'LKR', 'THB']
+        && data.currency in ['USD', 'KHR', 'LKR', 'THB', 'INR']
         && data.labelLanguage in ['en', 'km', 'si', 'ta', 'th', 'hi']
         && data.contact is map
         && data.published is bool

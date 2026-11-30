@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { unitOf } from "@/domain/product";
-import { perUnit, quantityWithUnit } from "./format";
+import { formatPrice, perUnit, quantityWithUnit } from "./format";
 
 describe("price units", () => {
   it("adds nothing for items, so shops without units look as before", () => {
@@ -20,5 +20,13 @@ describe("price units", () => {
     expect(unitOf({ unit: "pack" }, "kg")).toBe("pack");
     expect(unitOf({}, "kg")).toBe("kg");
     expect(unitOf({})).toBe("each");
+  });
+});
+
+describe("formatPrice", () => {
+  it("writes rupees the Indian way, with lakh grouping", () => {
+    expect(formatPrice(45, "INR")).toBe("₹45");
+    expect(formatPrice(120000, "INR")).toBe("₹1,20,000");
+    expect(formatPrice(12.5, "INR")).toBe("₹12.50");
   });
 });

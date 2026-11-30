@@ -16,7 +16,7 @@ async function todaysRates(): Promise<Rates> {
   const response = await fetch(SOURCE, { signal: AbortSignal.timeout(5000) });
   if (!response.ok) throw new Error(`Rates feed answered ${response.status}`);
   const { usd } = sourceSchema.parse(await response.json());
-  return saneRates({ KHR: usd.khr, LKR: usd.lkr, THB: usd.thb });
+  return saneRates({ KHR: usd.khr, LKR: usd.lkr, THB: usd.thb, INR: usd.inr });
 }
 
 // live: false means the usual rates were used instead of today's.
