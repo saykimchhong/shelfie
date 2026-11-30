@@ -6,7 +6,7 @@ import { useState } from "react";
 import { DEFAULT_FULFILLMENT, type PublicStore } from "@/domain/store";
 import { CartSheet } from "./CartSheet";
 import { hoursLabel } from "./labels";
-import { useWords } from "./language";
+import { useLanguage } from "./language";
 import { DEFAULT_CHOICE, summarizeOrder, type CartLine, type FulfillmentChoice } from "./order";
 import { OrderButtons } from "./OrderButtons";
 import { useOpenState } from "./useOpenState";
@@ -34,9 +34,9 @@ export function OrderBar({
 }) {
   const [cartOpen, setCartOpen] = useState(false);
   const [choice, setChoice] = useState<FulfillmentChoice>(DEFAULT_CHOICE);
-  const words = useWords();
+  const { words, sharedNames } = useLanguage();
   const hours = useOpenState(store.hours, store.timeZone);
-  const summary = summarizeOrder(store, lines, choice, { closed: hours?.open === false });
+  const summary = summarizeOrder(store, lines, choice, { closed: hours?.open === false, sharedNames });
   // With both on offer, the customer picks in the cart before sending.
   const mustChoose = (store.fulfillment ?? DEFAULT_FULFILLMENT) === "both";
 

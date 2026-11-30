@@ -12,8 +12,8 @@ import styles from "./ProductMenuItem.module.scss";
 // Row for the "menu" template: name ··· price, like a printed menu. The photo
 // is a small extra, shown only when there is one.
 export function ProductMenuItem({ product, currency, unit, quantity, onQuantityChange, onChoose }: ProductCardProps) {
-  const { language, shopLanguage, words } = useLanguage();
-  const names = productNames(product, language, shopLanguage);
+  const { language, shopLanguage, sharedNames, words } = useLanguage();
+  const names = productNames(product, language, shopLanguage, sharedNames);
   return (
     <article className={clsx(styles.item, !product.inStock && styles.soldOut, quantity > 0 && styles.inCart)}>
       {product.imageUrl ? <Thumb label={product.name} src={product.imageUrl} size={56} className={styles.thumb} /> : null}

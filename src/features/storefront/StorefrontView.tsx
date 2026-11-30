@@ -18,7 +18,7 @@ import { DEFAULT_THEME, type Template } from "@/domain/theme";
 import { initials } from "@/lib/format";
 import { isDarkColor } from "@/lib/palette";
 import { categoriesOf, categoryKey, categoryLabel } from "./categories";
-import { hoursLabel, readableIn } from "./labels";
+import { hoursLabel, readableIn, sharedLocalNames } from "./labels";
 import { LanguageProvider, usePageLanguage, useWords } from "./language";
 import { LanguagePicker } from "./LanguagePicker";
 import { OptionSheet } from "./OptionSheet";
@@ -47,6 +47,7 @@ export function StorefrontView({ store, products, embedded, startIn }: Storefron
   // The customer's saved language, else the shop's. Previews don't save it.
   const [pageLanguage, setLanguage] = usePageLanguage(store.labelLanguage, !embedded, startIn);
   const { language, words } = pageLanguage;
+  const sharedNames = useMemo(() => sharedLocalNames(products), [products]);
   // The shop's language and English, plus the one a preview opened in.
   const languages = [...new Set([...readableIn(store.labelLanguage), language])];
   useBrowserChrome(embedded ? undefined : theme.background);
@@ -106,7 +107,7 @@ export function StorefrontView({ store, products, embedded, startIn }: Storefron
   };
 
   return (
-    <LanguageProvider value={pageLanguage}>
+    <LanguageProvider value={{ ...pageLanguage, sharedNames }}>
     <ThemeScope
       accent={theme.accent}
       background={theme.background}

@@ -1,23 +1,41 @@
 import { describe, expect, it } from "vitest";
 import { openState, type OpeningHours } from "@/domain/hours";
 import { wordsFor } from "@/lib/words";
-import { hoursLabel, openingLanguage, perUnitText, productNames, readableIn, variantText } from "./labels";
+import {
+  hoursLabel,
+  openingLanguage,
+  perUnitText,
+  productNames,
+  productTitle,
+  readableIn,
+  sharedLocalNames,
+  variantText,
+} from "./labels";
 
 describe("productNames", () => {
   const rice = { name: "Jasmine Rice", localName: "ข้าวหอมมะลิ" };
 
-  it("leads with the label name when the customer reads the shop's language", () => {
-    expect(productNames(rice, "th", "th")).toEqual({ name: "ข้าวหอมมะลิ", other: "Jasmine Rice" });
+  it("shows only the shop's name when the customer reads the shop's language", () => {
+    expect(productNames(rice, "th", "th")).toEqual({ name: "ข้าวหอมมะลิ", other: undefined });
   });
 
-  it("leads with the English name for everyone else", () => {
-    expect(productNames(rice, "en", "th")).toEqual({ name: "Jasmine Rice", other: "ข้าวหอมมะลิ" });
-    expect(productNames(rice, "km", "th")).toEqual({ name: "Jasmine Rice", other: "ข้าวหอมมะลิ" });
+  it("shows only the English name for everyone else", () => {
+    expect(productNames(rice, "en", "th")).toEqual({ name: "Jasmine Rice" });
+  });
+
+  it("adds the English name when several products share the shop's name", () => {
+    const green = { name: "Beaded Flower Ring Green", localName: "පබළු මුද්ද" };
+    const purple = { name: "Beaded Flower Ring Purple", localName: "පබළු මුද්ද" };
+    const shared = sharedLocalNames([green, purple, { name: "Bookmark", localName: "පොත් සලකුණ" }, { name: "Pen" }]);
+    expect([...shared]).toEqual(["පබළු මුද්ද"]);
+    expect(productNames(green, "si", "si", shared)).toEqual({ name: "පබළු මුද්ද", other: "Beaded Flower Ring Green" });
+    expect(productTitle(productNames(purple, "si", "si", shared))).toBe("පබළු මුද්ද (Beaded Flower Ring Purple)");
+    expect(productNames(green, "en", "si", shared)).toEqual({ name: "Beaded Flower Ring Green" });
   });
 
   it("has one name when there's no label name", () => {
-    expect(productNames({ name: "Coke 1.5L" }, "th", "th")).toEqual({ name: "Coke 1.5L", other: undefined });
-    expect(productNames({ name: "Coke 1.5L", localName: "  " }, "th", "th")).toEqual({ name: "Coke 1.5L", other: undefined });
+    expect(productNames({ name: "Coke 1.5L" }, "th", "th")).toEqual({ name: "Coke 1.5L" });
+    expect(productNames({ name: "Coke 1.5L", localName: "  " }, "th", "th")).toEqual({ name: "Coke 1.5L" });
   });
 });
 

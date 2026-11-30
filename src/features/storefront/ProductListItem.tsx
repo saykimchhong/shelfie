@@ -11,8 +11,8 @@ import styles from "./ProductListItem.module.scss";
 
 // Compact row for the "list" template: many small items, fast to scan.
 export function ProductListItem({ product, currency, unit, quantity, onQuantityChange, onChoose }: ProductCardProps) {
-  const { language, shopLanguage, words } = useLanguage();
-  const names = productNames(product, language, shopLanguage);
+  const { language, shopLanguage, sharedNames, words } = useLanguage();
+  const names = productNames(product, language, shopLanguage, sharedNames);
   return (
     <article className={clsx(styles.item, !product.inStock && styles.soldOut, quantity > 0 && styles.inCart)}>
       <Thumb label={product.name} src={product.imageUrl} size={72} className={styles.thumb} />

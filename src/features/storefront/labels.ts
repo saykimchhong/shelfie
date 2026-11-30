@@ -3,16 +3,39 @@ import type { PriceUnit, Product, Variant } from "@/domain/product";
 import type { LabelLanguage } from "@/domain/store";
 import type { Words } from "@/lib/words";
 
-// Which of a product's two names leads. The label name does when the customer
-// reads the shop's own language; otherwise the English one, as before.
+// Shop-language names that more than one product has ("පබළු මුද්ද" for a
+// green and a purple ring): those need the English name to tell them apart.
+export function sharedLocalNames(products: readonly Pick<Product, "name" | "localName">[]): Set<string> {
+  const seen = new Set<string>();
+  const shared = new Set<string>();
+  for (const { localName } of products) {
+    const local = localName?.trim();
+    if (!local) continue;
+    if (seen.has(local)) shared.add(local);
+    seen.add(local);
+  }
+  return shared;
+}
+
+// A product's name in the language the customer reads: the shop's own name
+// when they read the shop's language, else the English one. other is the
+// English name, only when the shop's name alone is shared by several products.
 export function productNames(
   product: Pick<Product, "name" | "localName">,
   language: LabelLanguage,
   shopLanguage: LabelLanguage,
+  shared: ReadonlySet<string> = new Set(),
 ): { name: string; other?: string } {
   const local = product.localName?.trim();
-  if (local && language === shopLanguage && language !== "en") return { name: local, other: product.name };
-  return { name: product.name, other: local || undefined };
+  if (local && language === shopLanguage && language !== "en") {
+    return { name: local, other: shared.has(local) ? product.name : undefined };
+  }
+  return { name: product.name };
+}
+
+// One line: "පබළු මුද්ද (Beaded Flower Ring Green)" when the name is shared.
+export function productTitle(names: { name: string; other?: string }): string {
+  return names.other ? `${names.name} (${names.other})` : names.name;
 }
 
 // What a customer can read a shop in: its own language and English.
