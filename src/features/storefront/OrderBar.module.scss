@@ -16,15 +16,17 @@
   background: var(--fg);
   color: var(--bg);
   @include elevation(3);
+  // Phones get a tighter bar (bottom of this file), measured against the bar.
+  container-type: inline-size;
 }
 
-// The tappable "open cart" part of the bar.
+// The tappable "open cart" part of the bar. It never shrinks, so the total is
+// always readable: the order button gives way instead.
 .summary {
   display: flex;
-  flex: 1;
+  flex: 1 0 auto;
   align-items: center;
   gap: var(--space-3);
-  min-width: 0;
   height: 44px;
   padding: 0 var(--space-3);
   border-radius: var(--radius-full);
@@ -74,4 +76,32 @@
   margin-left: auto;
   flex-shrink: 0;
   opacity: 0.6;
+}
+
+// When room runs out, a long label ("ඇණවුම් කරන්න") wraps onto two lines.
+.order span {
+  white-space: normal;
+  line-height: 1.15;
+  text-align: center;
+}
+
+// A phone-width bar: drop the chevron and tighten the padding, so the total
+// and a long order label still share one line from 360px up.
+@container (width < 400px) {
+  .summary {
+    padding: 0 var(--space-2);
+  }
+
+  .total {
+    font-size: var(--text-md);
+  }
+
+  .chevron {
+    display: none;
+  }
+
+  // Beats the Button's own padding.
+  .bar .order > * {
+    padding: 0 var(--space-3);
+  }
 }

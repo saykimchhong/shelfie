@@ -86,6 +86,7 @@ export function OrderBar({
             </button>
             <OrderButtons
               summary={summary}
+              className={styles.order}
               onChoose={mustChoose ? () => setCartOpen(true) : undefined}
               onSend={onSent}
             />

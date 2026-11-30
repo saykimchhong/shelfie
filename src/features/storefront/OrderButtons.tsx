@@ -13,11 +13,13 @@ import styles from "./OrderButtons.module.scss";
 export function OrderButtons({
   summary,
   block,
+  className,
   onChoose,
   onSend,
 }: {
   summary: OrderSummary;
   block?: boolean;
+  className?: string;
   onChoose?: () => void;
   // The customer followed a link out to WhatsApp or LINE.
   onSend?: () => void;
@@ -25,7 +27,7 @@ export function OrderButtons({
   const words = useWords();
   if (onChoose) {
     return (
-      <div className={clsx(styles.buttons, block && styles.block)}>
+      <div className={clsx(styles.buttons, block && styles.block, className)}>
         {summary.lineHref ? (
           <Button className={styles.line} aria-label={words.orderOnLine} aria-haspopup="dialog" onClick={onChoose}>
             LINE
@@ -41,7 +43,7 @@ export function OrderButtons({
   }
 
   return (
-    <div className={clsx(styles.buttons, block && styles.block)}>
+    <div className={clsx(styles.buttons, block && styles.block, className)}>
       {summary.lineHref ? (
         <ButtonLink
           href={summary.lineHref}
