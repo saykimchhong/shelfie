@@ -83,8 +83,18 @@ describe("mergeShelf", () => {
   });
 
   it("skips products that are already sold out", () => {
-    const soldOut = [product("milo", "Milo", { inStock: false })];
-    expect(mergeShelf([], soldOut, { restock: true, markMissingSoldOut: true }).missing).toEqual([]);
+    const withSoldOut = [product("milo", "Milo", { inStock: false }), product("tea", "Tea")];
+    expect(mergeShelf([seen("Tea")], withSoldOut, { restock: true, markMissingSoldOut: true }).missing).toEqual([]);
+  });
+
+  it("offers nothing as sold out when the video matches nothing on the shelf", () => {
+    const options = { restock: true, markMissingSoldOut: true };
+    // A clip where the AI found nothing, e.g. a cartoon or a dark room.
+    expect(mergeShelf([], shelf, options)).toEqual({ drafts: [], missing: [] });
+    // Only products this shelf doesn't sell: the wrong shelf, or made-up items.
+    const strangers = mergeShelf([seen("Maggi noodles", { price: 110 })], shelf, options);
+    expect(strangers.drafts.map((draft) => draft.group)).toEqual(["new"]);
+    expect(strangers.missing).toEqual([]);
   });
 });
 

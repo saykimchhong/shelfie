@@ -52,6 +52,9 @@ export function mergeShelf(
   const matches = resolveMatches(items, shelfProducts);
   const drafts = items.map((item, index) => toDraft(item, index, matches[index] ?? undefined, options.shopUnit));
   if (!options.restock) return { drafts, missing: [] };
+  // A video that matches nothing on the shelf (a bad clip, the wrong shelf)
+  // says nothing about what's sold out.
+  if (!matches.some(Boolean)) return { drafts, missing: [] };
 
   const seen = new Set(matches.map((match) => match?.id));
   const missing = shelfProducts
