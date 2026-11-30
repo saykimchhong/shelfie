@@ -1,9 +1,9 @@
 "use client";
 
 import clsx from "clsx";
-import { ArrowLeft, Mic, RotateCcw, SendHorizontal, Square } from "lucide-react";
+import { Mic, RotateCcw, SendHorizontal, Square } from "lucide-react";
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type KeyboardEvent } from "react";
-import { Button, ButtonLink, Text } from "@/components/ui";
+import { Button, PageHeader, Text } from "@/components/ui";
 import type { Product } from "@/domain/product";
 import type { Store } from "@/domain/store";
 import {
@@ -179,23 +179,22 @@ export function ChatRoom({ store, products, ready, ask, onSave }: Props) {
 
   return (
     <div className={styles.room} data-fills-screen>
-      <header className={styles.head}>
-        <ButtonLink href="/dashboard" variant="ghost" size="sm" icon={<ArrowLeft />}>
-          My store
-        </ButtonLink>
-        {messages.length > 0 ? (
-          <Button variant="ghost" size="sm" icon={<RotateCcw />} onClick={() => setMessages([])} disabled={phase !== "idle"}>
-            New chat
-          </Button>
-        ) : null}
-      </header>
+      <PageHeader
+        className={styles.head}
+        title="Shop assistant"
+        back={{ href: "/dashboard", label: "My store" }}
+        action={
+          messages.length > 0 ? (
+            <Button variant="ghost" size="sm" icon={<RotateCcw />} onClick={() => setMessages([])} disabled={phase !== "idle"}>
+              New chat
+            </Button>
+          ) : null
+        }
+      />
 
       <ol className={styles.messages} role="log" aria-label="Chat with your shop assistant">
         <li className={clsx(styles.turn, styles.theirs)}>
           <div className={styles.bubble}>
-            <Text as="h1" size="md" weight={700}>
-              Shop assistant
-            </Text>
             Tell me what changed, like {example}, or ask about your products. Nothing is saved until you tap Save.
           </div>
           {messages.length === 0 ? (

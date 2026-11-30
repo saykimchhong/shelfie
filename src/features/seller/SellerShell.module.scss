@@ -26,6 +26,17 @@
   height: var(--topbar-h);
 }
 
+// One readable column on every seller screen, so a phone layout never
+// stretches across a laptop. A page with a side-by-side layout (Edit store,
+// with its live preview) marks itself data-wide and gets the full width.
+.shell .main {
+  max-width: calc(var(--column) + var(--gutter) * 2);
+}
+
+.shell .main:has([data-wide]) {
+  max-width: calc(var(--container) + var(--gutter) * 2);
+}
+
 .main {
   padding-block: var(--space-4) var(--space-16);
 

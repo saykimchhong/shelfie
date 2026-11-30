@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink, Container, Text } from "@/components/ui";
 import { SiteFooter } from "@/features/landing";
 import styles from "./privacy.module.scss";
@@ -26,8 +27,8 @@ export default function PrivacyPage() {
         </ButtonLink>
       </Container>
 
-      <main>
-        <Container className={styles.body}>
+      <Reveal className={styles.main}>
+        <Container as="main" className={styles.body}>
           <Text as="h1" size="3xl">
             Privacy
           </Text>
@@ -106,7 +107,7 @@ export default function PrivacyPage() {
             </ul>
           </section>
         </Container>
-      </main>
+      </Reveal>
 
       <SiteFooter />
     </div>

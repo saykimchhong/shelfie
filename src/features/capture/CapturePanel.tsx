@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Check, FlaskConical, RotateCcw, ScanEye, Triangl
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Badge, Button, ButtonLink, EmptyState, Spinner, Stack, Surface, Text } from "@/components/ui";
+import { Badge, Button, ButtonLink, EmptyState, PageHeader, Spinner, Stack, Surface, Text } from "@/components/ui";
 import type { AgentEvent } from "@/domain/agents";
 import { MAX_CAPTURE_PHOTOS, type CaptureSource, type ExtractionResponse } from "@/domain/extraction";
 import type { Product } from "@/domain/product";
@@ -372,16 +372,17 @@ function Capture({ store, products }: { store: Store; products: Product[] }) {
 
           {phase === "review" && !nothingSeen && !upToDate ? (
             <Stack gap={5}>
-              <Stack direction="row" align="center" gap={3} wrap>
-                <Text as="h1" size="2xl">
-                  {merging ? (shelf.name || "Unsorted") : `Found ${drafts.length}`}
-                </Text>
-                {provider === "mock" ? (
-                  <Badge tone="sun" icon={<FlaskConical />} title="Sample products from the mock AI">
-                    Sample data
-                  </Badge>
-                ) : null}
-              </Stack>
+              <PageHeader
+                title={merging ? (shelf.name || "Unsorted") : `Found ${drafts.length}`}
+                description="Check each name and price, then save."
+                badge={
+                  provider === "mock" ? (
+                    <Badge tone="sun" icon={<FlaskConical />} title="Sample products from the mock AI">
+                      Sample data
+                    </Badge>
+                  ) : null
+                }
+              />
 
               {steps.length > 0 ? (
                 <Surface tone="tint" padding="sm" radius="xl">
@@ -432,9 +433,7 @@ function Capture({ store, products }: { store: Store; products: Product[] }) {
 
           {phase === "photos" ? (
             <Stack gap={5}>
-              <Text as="h1" size="2xl">
-                Photos
-              </Text>
+              <PageHeader title="Photos" description="Pick the best picture for each new product." />
               <PhotoStep drafts={adding} actions={photoActions} source={shown} />
               {error ? (
                 <Text role="alert" size="sm" tone="danger" align="center">

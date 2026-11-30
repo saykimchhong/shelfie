@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Check, ImageOff, ImagePlus, QrCode, TriangleAlert } from "lucide-react";
+import { Check, ImageOff, ImagePlus, QrCode, TriangleAlert } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -9,9 +9,9 @@ import { ThemeScope } from "@/components/theme/ThemeScope";
 import {
   Badge,
   Button,
-  ButtonLink,
   Checkbox,
   EmptyState,
+  PageHeader,
   Segmented,
   Stack,
   Surface,
@@ -270,15 +270,12 @@ function StoreEditor({ store }: { store: Store }) {
   }
 
   return (
-    <div className={styles.page}>
-      <Stack direction="row" align="center" gap={2}>
-        <ButtonLink href="/dashboard" variant="ghost" size="sm" icon={<ArrowLeft />}>
-          Back
-        </ButtonLink>
-        <Text as="h1" size="2xl">
-          Edit store
-        </Text>
-      </Stack>
+    <div className={styles.page} data-wide>
+      <PageHeader
+        title="Edit store"
+        description="How your shop looks, when it's open and how customers pay."
+        back={{ href: "/dashboard", label: "My store" }}
+      />
 
       <div className={styles.layout}>
         <Reveal className={styles.profile}>
