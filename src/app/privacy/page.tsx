@@ -98,7 +98,11 @@ export default function PrivacyPage() {
             <ul>
               <li>Edit or remove any product, or hide your shop, at any time from your dashboard.</li>
               <li>
-                To delete your account and shop, or ask what we hold about you,{" "}
+                Delete your shop, or your whole account and shop, at any time from Edit store. Its products and photos
+                are deleted with it.
+              </li>
+              <li>
+                To ask what we hold about you,{" "}
                 <a href={CONTACT} target="_blank" rel="noreferrer">
                   contact the Shelfie team
                 </a>

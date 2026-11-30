@@ -44,6 +44,7 @@ import { StorefrontView } from "@/features/storefront";
 import { PhonePreview, ThemePicker } from "@/features/theme";
 import { formatPrice, initials, pluralize } from "@/lib/format";
 import { updateStore, useMyStore, useProducts, useRefreshStorefront } from "./data";
+import { DeleteSection } from "./DeleteSection";
 import { fetchRates } from "./rates";
 import {
   CURRENCY_NAMES,
@@ -462,6 +463,13 @@ function StoreEditor({ store }: { store: Store }) {
                 You can still change each one before saving.
               </Text>
             </Stack>
+          </Section>
+        </Reveal>
+
+        {/* Last, away from everyday settings: it deletes everything. */}
+        <Reveal delay={0.2} className={styles.danger}>
+          <Section title="Delete shop or account">
+            <DeleteSection store={store} productCount={products.data.length} />
           </Section>
         </Reveal>
       </div>

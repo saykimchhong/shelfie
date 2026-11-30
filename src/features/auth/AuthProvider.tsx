@@ -1,7 +1,9 @@
 "use client";
 
 import {
+  deleteUser,
   onAuthStateChanged,
+  reauthenticateWithPopup,
   signInWithPopup,
   signInWithRedirect,
   signOut as firebaseSignOut,
@@ -27,6 +29,9 @@ type AuthContextValue = AuthState & {
   signOut: () => Promise<void>;
   // Fresh Firebase ID token for calling our API routes / server actions.
   getIdToken: () => Promise<string>;
+  // Confirms with Google that it's really them, runs removeData (their shop),
+  // then deletes the Shelfie account. Their Google account isn't touched.
+  deleteAccount: (removeData: () => Promise<void>) => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -75,7 +80,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return user.getIdToken();
   }, []);
 
-  const value = useMemo(() => ({ ...state, signIn, signOut, getIdToken }), [state, signIn, signOut, getIdToken]);
+  const deleteAccount = useCallback(async (removeData: () => Promise<void>) => {
+    const user = clientAuth().currentUser;
+    if (!user) throw new Error("Not signed in");
+    // Firebase only deletes an account that signed in moments ago, so ask
+    // Google first: straight from the tap, so the popup isn't blocked.
+    await reauthenticateWithPopup(user, googleProvider());
+    await removeData();
+    await deleteUser(user);
+  }, []);
+
+  const value = useMemo(
+    () => ({ ...state, signIn, signOut, getIdToken, deleteAccount }),
+    [state, signIn, signOut, getIdToken, deleteAccount],
+  );
 
   return <AuthContext value={value}>{children}</AuthContext>;
 }

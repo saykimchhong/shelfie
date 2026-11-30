@@ -6,7 +6,7 @@
   gap: var(--space-6);
 }
 
-// Phone: profile → type → look → preview → details → hours → payment → restock.
+// Phone: profile → type → look → preview → details → hours → payment → restock → danger.
 // Desktop: settings on the left, sticky live preview on the right.
 .layout {
   display: grid;
@@ -18,12 +18,13 @@
     "details"
     "hours"
     "payment"
-    "restock";
+    "restock"
+    "danger";
   gap: var(--space-6);
 
   @include up(lg) {
     grid-template-columns: minmax(0, 1fr) 340px;
-    grid-template-rows: auto auto auto auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto auto auto auto 1fr;
     grid-template-areas:
       "profile preview"
       "kind preview"
@@ -31,7 +32,8 @@
       "details preview"
       "hours preview"
       "payment preview"
-      "restock preview";
+      "restock preview"
+      "danger preview";
     align-items: start;
   }
 }
@@ -62,6 +64,10 @@
 
 .restock {
   grid-area: restock;
+}
+
+.danger {
+  grid-area: danger;
 }
 
 .preview {
