@@ -13,20 +13,14 @@
   color: var(--fg-muted);
 }
 
-// Many options on a narrow screen scroll inside the track instead of
-// pushing the page wider.
+// On a narrow screen, options that don't fit go on a new line.
 .track {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-1);
-  overflow-x: auto;
   padding: var(--space-1);
-  border-radius: var(--radius-full);
+  border-radius: calc(20px + var(--space-1));
   background: var(--surface-1);
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
 }
 
 .option {

@@ -297,12 +297,11 @@ const SAMPLE_SHOPS: Record<
     description: "Open every day 8am–8pm near Nimman.",
     currency: "THB",
   },
-  // No rupee yet: USD until INR is a store currency.
   hi: {
     name: "Sharma General Store",
     tagline: "Daily needs · Jaipur",
     description: "Open 8am–10pm. Home delivery nearby.",
-    currency: "USD",
+    currency: "INR",
   },
 };
 
