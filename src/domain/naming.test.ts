@@ -18,7 +18,7 @@ describe("localNamesGuide", () => {
     const guide = localNamesGuide("si");
     expect(guide).toContain("Sinhala");
     expect(guide).toContain("localCategory");
-    expect(guide).toContain("brand name is not translated");
+    expect(guide).toContain("never translated or spelled");
   });
 
   it("leaves categories out for the shop assistant", () => {

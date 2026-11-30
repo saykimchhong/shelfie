@@ -20,9 +20,10 @@ export function localNamesGuide(shopLanguage: LabelLanguage, { categories = true
   }
   const language = LANGUAGE_NAMES[shopLanguage];
   return [
-    `The shop is in ${language}, so every product also gets its name${categories ? " and category" : ""} in ${language} script, the words a local customer would use:`,
-    `- localName: copied exactly when ${language} words are printed on it or written for it. Otherwise the words the owner says for it, else the everyday ${language} name for what it is (a vegetable, a dish, a beaded bracelet). Only a branded product with no ${language} words on it gets null: its brand name is not translated.`,
-    categories ? `- localCategory: one or two ${language} words for its category, the same words for every product in that category.` : null,
+    `The shop is in ${language}, so products also get their name${categories ? " and category" : ""} in ${language} script, written the way a local shopkeeper would write them on a price board:`,
+    `- localName: copied exactly when ${language} words are printed on it or written for it. Otherwise its everyday ${language} name: translate what it is into natural ${language} words (a vegetable, a dish, a beaded bracelet). Don't spell English words in ${language} letters.`,
+    `- A brand or product line (Applied Nutrition, Coca-Cola, Anchor) is never translated or spelled in ${language} letters: a branded product whose label has no ${language} words gets localName null.`,
+    categories ? `- localCategory: the plain, everyday ${language} word for its category (one or two words), the same words for every product in that category.` : null,
   ]
     .filter(Boolean)
     .join("\n");
