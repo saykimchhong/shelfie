@@ -24,6 +24,7 @@ export const LABEL_LANGUAGE_OPTIONS: readonly SegmentedOption<LabelLanguage>[] =
   { value: "si", label: "සිං", ariaLabel: "Sinhala" },
   { value: "ta", label: "த", ariaLabel: "Tamil" },
   { value: "th", label: "ไทย", ariaLabel: "Thai" },
+  { value: "hi", label: "हिन्दी", ariaLabel: "Hindi" },
 ];
 
 // Default for a restocked shelf's products that aren't in the new video, photos or list.

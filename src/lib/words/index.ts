@@ -1,5 +1,6 @@
 import { LABEL_LANGUAGES, type LabelLanguage } from "@/domain/store";
 import { en, type Words } from "./en";
+import { hi } from "./hi";
 import { km } from "./km";
 import { si } from "./si";
 import { ta } from "./ta";
@@ -7,7 +8,7 @@ import { th } from "./th";
 
 export type { Words } from "./en";
 
-const WORDS: Record<LabelLanguage, Words> = { en, km, si, ta, th };
+const WORDS: Record<LabelLanguage, Words> = { en, km, si, ta, th, hi };
 
 export function wordsFor(language: LabelLanguage): Words {
   return WORDS[language];
@@ -20,6 +21,7 @@ export const LANGUAGE_LABELS: Record<LabelLanguage, string> = {
   si: "සිංහල",
   ta: "தமிழ்",
   th: "ไทย",
+  hi: "हिन्दी",
 };
 
 export function isLanguage(value: unknown): value is LabelLanguage {

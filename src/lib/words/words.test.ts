@@ -20,6 +20,7 @@ const SCRIPTS = {
   si: /[඀-෿]/,
   ta: /[஀-௿]/,
   th: /[฀-๿]/,
+  hi: /[\u0900-\u097F]/,
 } as const;
 
 describe("word lists", () => {

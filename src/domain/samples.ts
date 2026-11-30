@@ -67,6 +67,14 @@ const TYPE_CATALOG: Partial<Record<ShopType, Record<LabelLanguage, SampleItem[]>
       ["Thai Iced Tea", "ชาไทยเย็น", 1.25, "Drinks"],
       ["Mango Sticky Rice", "ข้าวเหนียวมะม่วง", 2.5, "Desserts"],
     ]),
+    hi: items([
+      ["Samosa (2)", "समोसा", 0.5, "Snacks"],
+      ["Chole Bhature", "छोले भटूरे", 1.5, "Mains"],
+      ["Paneer Butter Masala", "पनीर बटर मसाला", 3, "Mains"],
+      ["Veg Thali", "वेज थाली", 2.5, "Thali"],
+      ["Masala Chai", "मसाला चाय", 0.25, "Drinks"],
+      ["Mango Lassi", "आम की लस्सी", 1, "Drinks"],
+    ]),
   },
   market: {
     en: items([
@@ -108,6 +116,14 @@ const TYPE_CATALOG: Partial<Record<ShopType, Record<LabelLanguage, SampleItem[]>
       ["Banana", "กล้วย", 1, "Fruit", "bunch"],
       ["Pork", "หมู", 5, "Meat", "kg"],
       ["Shrimp", "กุ้ง", 10, "Seafood", "kg"],
+    ]),
+    hi: items([
+      ["Mango", "आम", 1.5, "Fruit", "kg"],
+      ["Tomato", "टमाटर", 0.5, "Vegetables", "kg"],
+      ["Onion", "प्याज़", 0.5, "Vegetables", "kg"],
+      ["Banana", "केला", 0.75, "Fruit", "bunch"],
+      ["Chicken", "चिकन", 3, "Meat", "kg"],
+      ["Fish", "मछली", 4, "Seafood", "kg"],
     ]),
   },
 };
@@ -199,6 +215,16 @@ const CATALOG: Record<LabelLanguage, SampleItem[]> = {
     { name: "Palm Sugar 500g", localName: "น้ำตาลปี๊บ", usd: 1.75, category: "Pantry" },
     { name: "Shrimp Paste", localName: "กะปิ", usd: 2, category: "Sauces" },
   ],
+  hi: [
+    { name: "Basmati Rice 5kg", localName: "बासमती चावल", usd: 7, category: "Rice" },
+    { name: "Toor Dal 1kg", localName: "अरहर दाल", usd: 2, category: "Pantry" },
+    { name: "Wheat Atta 5kg", localName: "गेहूँ का आटा", usd: 3, category: "Pantry" },
+    { name: "Mustard Oil 1L", localName: "सरसों का तेल", usd: 2.5, category: "Pantry" },
+    { name: "Turmeric Powder 100g", localName: "हल्दी पाउडर", usd: 0.5, category: "Spices" },
+    { name: "Tea Leaves 250g", localName: "चाय पत्ती", usd: 2, category: "Drinks" },
+    { name: "Namkeen 200g", localName: "नमकीन", usd: 0.75, category: "Snacks" },
+    { name: "Desi Ghee 500ml", localName: "देसी घी", usd: 6, category: "Pantry" },
+  ],
 };
 
 const PRICE_STEP: Record<Currency, { rate: number; step: number }> = {
@@ -270,6 +296,13 @@ const SAMPLE_SHOPS: Record<
     description: "Open every day 8am–8pm near Nimman.",
     currency: "THB",
   },
+  // No rupee yet: USD until INR is a store currency.
+  hi: {
+    name: "Sharma General Store",
+    tagline: "Daily needs · Jaipur",
+    description: "Open 8am–10pm. Home delivery nearby.",
+    currency: "USD",
+  },
 };
 
 type ShopIdentity = { name: string; tagline: string; description: string };
@@ -306,6 +339,7 @@ const SAMPLE_TIME_ZONE: Record<LabelLanguage, string> = {
   si: "Asia/Colombo",
   ta: "Asia/Colombo",
   th: "Asia/Bangkok",
+  hi: "Asia/Kolkata",
 };
 
 // A complete storefront (store + products) for previews.

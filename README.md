@@ -118,7 +118,7 @@ A store's look is `theme: { template, accent }`:
 
 - **Shop types** (`src/domain/shop.ts`): what the seller picks first, "What do you sell?". Each suggests a layout and color (both still changeable), gives the storefront its own banner and shapes (`data-style` in `StorefrontView.module.scss`: warm glow for food, leafy for markets, pastel and rounder for bakeries, quiet and sharp for fashion, a clean wash for groceries), previews its own sample goods (`src/domain/samples.ts`, local dishes and produce per label language), tells the AI what kind of shop it's reading, and turns on what that business needs in the cart: a note per item (food, fashion, fresh market, bakery, each with its own hint, e.g. "less spicy" or "size 42, black") and when the customer wants it (food and bakery: as soon as possible, or a day and time). Both go into the WhatsApp/LINE message.
 - **Sizes and colours** (`sizes`, `colors` on a product): typed with commas in the product editor (always shown for fashion, one tap away for other shops, e.g. drink or cake sizes). On the storefront, "+" opens a chooser; each size and colour is its own cart line, and the message says "1 × Linen Shirt (Size M, Black)". Same price for every choice.
-- **Languages** (`src/lib/words/`, `src/features/storefront/language.tsx`): every word on the storefront exists in English, Khmer, Sinhala, Tamil and Thai (`en.ts` is the list; the others must match it, and `words.test.ts` checks they do). The page opens in the shop's label language; a picker in the top corner lets the customer choose their own, remembered on their phone for every shop. When the customer reads the shop's language, a product's label name leads and its English name sits under it. The WhatsApp/LINE order message is always in the shop's language, because the seller reads it. Category names and the shop's own description are the seller's text and are not translated.
+- **Languages** (`src/lib/words/`, `src/features/storefront/language.tsx`): every word on the storefront exists in English, Khmer, Sinhala, Tamil, Thai and Hindi (`en.ts` is the list; the others must match it, and `words.test.ts` checks they do). The page opens in the shop's label language; a picker in the top corner lets the customer choose their own, remembered on their phone for every shop. When the customer reads the shop's language, a product's label name leads and its English name sits under it. The WhatsApp/LINE order message is always in the shop's language, because the seller reads it. Category names and the shop's own description are the seller's text and are not translated.
 - **Units per product** (`unit` on a product, `PRICE_UNIT_GUIDE` in `src/domain/product.ts`): the AI picks each, kg, bunch or pack for every product it reads (video, photos, list, Quick update), from what was said or written, else from how shops normally sell it. One shelf can mix them. The seller can change it in the review list and the product editor. There is no shop-wide unit setting.
 - **Changing currency** (`src/domain/currency.ts`, `src/server/rates.ts`): picking another currency in Edit store converts every price at today's rate (a free daily feed, cached for hours, with built-in rates as the fallback) and rounds it the way shops price (฿53, 6,200៛, $1.45). Store and prices are saved in one batch. The seller can untick it to keep the numbers.
 - **Saved cart** (`src/features/storefront/savedCart.ts`): the cart lives in the customer's browser per shop, so a refresh or a trip to WhatsApp doesn't empty it. It's forgotten after 3 days, or 30 minutes after the order was sent. Sold-out products and sizes no longer offered drop out of it.
@@ -173,7 +173,7 @@ src/
     theme/              ThemePicker (layout + color) and PhonePreview
     storefront/         Public store view in 3 templates, cart, order bar
   domain/               Zod schemas + types (store, product, theme, extraction, agents) + sample shops
-  lib/                  Pure helpers (env, format, palette, contact links, site URLs, NDJSON streams), storefront words in five languages (words/) + Firebase client
+  lib/                  Pure helpers (env, format, palette, contact links, site URLs, NDJSON streams), storefront words in six languages (words/) + Firebase client
   server/               server-only: token verification, Gemini + ADK helpers, extraction agents, cached reads, actions
   styles/               Tokens, mixins, globals
 scripts/                Dev tools (record-watch.mts)
@@ -192,7 +192,7 @@ storage.rules           Photo uploads: sellers write only under their own uid
 ```
 stores/{slug}                       slug = document id = public URL
   ownerId, name, tagline?, description? (≤500, line breaks kept), logoUrl?,
-  currency (USD|KHR|LKR|THB), labelLanguage (en|km|si|ta|th),
+  currency (USD|KHR|LKR|THB), labelLanguage (en|km|si|ta|th|hi),
   contact { whatsapp?, line? }, theme? { template (grid|list|showcase|compact|menu|shelves), accent (#rrggbb), background? (#rrggbb) },
   restock? { missing (soldOut|keep) }, fulfillment? (pickup|delivery|both, missing = pickup),
   priceUnit? (each|kg|bunch|pack, missing = each: the unit of products saved without one; set once from the shop type),
