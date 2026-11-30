@@ -180,7 +180,7 @@ export async function updateStore(
   ]);
 }
 
-const OPTIONAL_PRODUCT_FIELDS = ["localName", "unit", "category", "shelf", "imageUrl", "sizes", "colors"] as const;
+const OPTIONAL_PRODUCT_FIELDS = ["localName", "unit", "category", "localCategory", "shelf", "imageUrl", "sizes", "colors"] as const;
 
 // Firestore caps a batch at 500 writes.
 const BATCH_LIMIT = 500;

@@ -1,6 +1,7 @@
 import "server-only";
 import { FunctionNode } from "@google/adk";
 import { LOW_CONFIDENCE, type CaptureSource, type Extraction, type KnownProduct } from "@/domain/extraction";
+import { localOnly } from "@/domain/naming";
 import type { Currency } from "@/domain/store";
 import { formatPrice } from "@/lib/format";
 import type { PricedProduct, Pricing } from "./price-matcher";
@@ -34,9 +35,10 @@ export function checkProducts({ pricing, matchIds }: CheckInput, { currency, kno
       const repeated = nameCounts.get(nameKey(product))! > 1;
       return {
         name: product.name,
-        localName: product.localName,
+        localName: localOnly(product.localName),
         price: product.price,
         category: product.category,
+        localCategory: localOnly(product.localCategory),
         unit: product.unit,
         seenAtSeconds: product.clearestSeconds,
         box: toFrameBox(product.box),

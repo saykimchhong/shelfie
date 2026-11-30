@@ -20,6 +20,7 @@ const seen = (name: string, extra: Partial<ExtractedProduct> = {}): ExtractedPro
   localName: null,
   price: null,
   category: null,
+  localCategory: null,
   seenAtSeconds: 1,
   box: null,
   priceSaidAt: null,
@@ -143,5 +144,21 @@ describe("toKnownProducts", () => {
     expect(toKnownProducts([product("tea", "Tea", { localName: "ชา", shelf: "Drinks", imageUrl: "https://x/y.webp" })])).toEqual([
       { id: "tea", name: "Tea", localName: "ชา", price: 1 },
     ]);
+  });
+});
+
+describe("names in the shop's language", () => {
+  it("saves a new product's name and category in both languages", () => {
+    const [bracelet] = mergeShelf(
+      [seen("Beaded Bracelet", { localName: "පබළු වළල්ල", category: "Jewellery", localCategory: "ආභරණ", price: 350 })],
+      [],
+      { restock: false, markMissingSoldOut: false },
+    ).drafts;
+    expect(toProductInput(bracelet, undefined, "")).toMatchObject({
+      name: "Beaded Bracelet",
+      localName: "පබළු වළල්ල",
+      category: "Jewellery",
+      localCategory: "ආභරණ",
+    });
   });
 });

@@ -19,6 +19,8 @@ export const extractedProductSchema = z.object({
   // null = no price was said; a known product then keeps its current price.
   price: z.number().nullable(),
   category: z.string().nullable(),
+  // The category in the shop's language.
+  localCategory: z.string().nullable(),
   // What the price is for, as the AI judged it. Missing = the shop's usual unit.
   unit: priceUnitSchema.optional(),
   // When the product is clearest, and where it is in that frame (for its photo).

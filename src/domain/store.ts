@@ -20,7 +20,9 @@ export const PAYMENT_QR_NAME: Record<Currency, string> = {
   INR: "UPI",
 };
 
-// Main language printed on the seller's labels — steers Gemini's localName.
+// The shop's language ("Shop language" in the app; stored as labelLanguage).
+// Products get names and categories in it (src/domain/naming.ts), the shop
+// page opens in it, and orders reach the seller in it.
 export const LABEL_LANGUAGES = ["en", "km", "si", "ta", "th", "hi"] as const;
 export const labelLanguageSchema = z.enum(LABEL_LANGUAGES);
 export type LabelLanguage = z.infer<typeof labelLanguageSchema>;

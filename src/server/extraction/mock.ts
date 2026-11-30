@@ -22,6 +22,7 @@ type MockItem = {
   name: string;
   localName: string | null;
   category: string | null;
+  localCategory?: string | null;
   price: number | null;
   note: string | null;
   // Missing = the shop type's usual unit.
@@ -66,6 +67,7 @@ function mockWatch(input: ExtractInput): Watch {
       name: item.name,
       localName: item.localName,
       category: item.category,
+      localCategory: item.localCategory ?? null,
       unit: item.unit ?? shopTypeOf(input).priceUnit,
       firstSeenSeconds: first,
       lastSeenSeconds: last,
