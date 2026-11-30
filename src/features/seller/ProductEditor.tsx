@@ -191,8 +191,8 @@ function EditorForm({
 
       <TextField label="Name" value={name} onChange={(event) => setName(event.target.value)} required />
       <TextField
-        label="Label name"
-        hint="As printed on the pack, in any script"
+        label={store.labelLanguage === "en" ? "Name in another script" : `Name in ${LANGUAGE_NAMES[store.labelLanguage]}`}
+        hint={store.labelLanguage === "en" ? "As printed on the pack" : "As printed, or how you say it"}
         value={localName}
         onChange={(event) => setLocalName(event.target.value)}
       />

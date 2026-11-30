@@ -52,6 +52,7 @@ import {
   LABEL_LANGUAGE_OPTIONS,
   MISSING_PRODUCT_OPTIONS,
   PHONE_PLACEHOLDER,
+  SHOP_LANGUAGE_HINT,
 } from "./options";
 import { HoursEditor } from "./HoursEditor";
 import { DashboardSkeleton } from "./SellerHome";
@@ -356,7 +357,7 @@ function StoreEditor({ store }: { store: Store }) {
         </Reveal>
 
         <Reveal delay={0.14} className={styles.details}>
-          <Section title="Orders & labels">
+          <Section title="Language & orders">
             <Segmented label="Currency" options={CURRENCY_OPTIONS} value={form.currency} onChange={changeCurrency} />
             {currencyChanged && priced.length > 0 ? (
               <Stack gap={2}>
@@ -375,10 +376,15 @@ function StoreEditor({ store }: { store: Store }) {
               </Stack>
             ) : null}
             <Segmented
-              label="Label language"
+              label="Shop language"
               options={LABEL_LANGUAGE_OPTIONS}
               value={form.labelLanguage}
               onChange={(v) => set("labelLanguage", v)}
+              hint={
+                form.labelLanguage === saved.labelLanguage
+                  ? SHOP_LANGUAGE_HINT
+                  : "New products get names in this language. Products you already have keep theirs: edit one to change it."
+              }
             />
             <TextField
               label="WhatsApp"

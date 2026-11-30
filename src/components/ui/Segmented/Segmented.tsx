@@ -17,11 +17,13 @@ export type SegmentedProps<T extends string> = {
   options: readonly SegmentedOption<T>[];
   value: T;
   onChange: (value: T) => void;
+  // A short line under the options.
+  hint?: ReactNode;
   className?: string;
 };
 
 // Pick-one control with a sliding highlight. Prefer it over a <select> for ≤5 choices.
-export function Segmented<T extends string>({ label, options, value, onChange, className }: SegmentedProps<T>) {
+export function Segmented<T extends string>({ label, options, value, onChange, hint, className }: SegmentedProps<T>) {
   const id = useId();
 
   return (
@@ -29,7 +31,12 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
       <span id={`${id}-label`} className={styles.label}>
         {label}
       </span>
-      <div role="radiogroup" aria-labelledby={`${id}-label`} className={styles.track}>
+      <div
+        role="radiogroup"
+        aria-labelledby={`${id}-label`}
+        aria-describedby={hint ? `${id}-hint` : undefined}
+        className={styles.track}
+      >
         {options.map((option) => {
           const selected = option.value === value;
           return (
@@ -54,6 +61,11 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
           );
         })}
       </div>
+      {hint ? (
+        <p id={`${id}-hint`} className={styles.hint}>
+          {hint}
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -31,8 +31,8 @@ export function ProductCard({
   onChoose,
   variant = "grid",
 }: ProductCardProps & { variant?: "grid" | "showcase" | "compact" }) {
-  const { language, shopLanguage, words } = useLanguage();
-  const names = productNames(product, language, shopLanguage);
+  const { language, shopLanguage, sharedNames, words } = useLanguage();
+  const names = productNames(product, language, shopLanguage, sharedNames);
   // Compact cards are three across: no room for the second name.
   const otherName = variant === "compact" ? undefined : names.other;
   return (

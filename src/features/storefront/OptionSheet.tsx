@@ -6,7 +6,7 @@ import { useState, type CSSProperties } from "react";
 import { Button, Sheet, Thumb } from "@/components/ui";
 import type { PriceUnit, Product, Variant } from "@/domain/product";
 import type { Currency } from "@/domain/store";
-import { productNames } from "./labels";
+import { productNames, productTitle } from "./labels";
 import { useLanguage } from "./language";
 import { Price } from "./Price";
 import styles from "./OptionSheet.module.scss";
@@ -30,13 +30,13 @@ export function OptionSheet({
   const [size, setSize] = useState<string | undefined>(product.sizes?.length === 1 ? product.sizes[0] : undefined);
   const [color, setColor] = useState<string | undefined>(product.colors?.length === 1 ? product.colors[0] : undefined);
   const ready = (!product.sizes?.length || size !== undefined) && (!product.colors?.length || color !== undefined);
-  const { language, shopLanguage, words } = useLanguage();
+  const { language, shopLanguage, sharedNames, words } = useLanguage();
 
   return (
     <Sheet
       open={open}
       onClose={onClose}
-      title={productNames(product, language, shopLanguage).name}
+      title={productTitle(productNames(product, language, shopLanguage, sharedNames))}
       closeLabel={words.close}
       footer={
         <Button size="lg" block icon={<ShoppingBag />} disabled={!ready} onClick={() => onAdd({ size, color })}>
