@@ -11,7 +11,7 @@ import { storeInputSchema, type Currency, type LabelLanguage } from "@/domain/st
 import { useSignedInUser } from "@/features/auth";
 import { storeUrlLabel } from "@/lib/site";
 import { createStore, RulesNotDeployedError, SlugTakenError } from "./data";
-import { CURRENCY_OPTIONS, LABEL_LANGUAGE_OPTIONS, PHONE_PLACEHOLDER } from "./options";
+import { CURRENCY_OPTIONS, LABEL_LANGUAGE_OPTIONS, PHONE_PLACEHOLDER, SHOP_LANGUAGE_HINT } from "./options";
 import { ShopTypePicker } from "./ShopTypePicker";
 import styles from "./CreateStoreForm.module.scss";
 
@@ -107,7 +107,13 @@ export function CreateStoreForm() {
           />
 
           <Segmented label="Currency" options={CURRENCY_OPTIONS} value={currency} onChange={setCurrency} />
-          <Segmented label="Label language" options={LABEL_LANGUAGE_OPTIONS} value={labelLanguage} onChange={setLabelLanguage} />
+          <Segmented
+            label="Shop language"
+            options={LABEL_LANGUAGE_OPTIONS}
+            value={labelLanguage}
+            onChange={setLabelLanguage}
+            hint={SHOP_LANGUAGE_HINT}
+          />
 
           <TextField
             label="WhatsApp"
