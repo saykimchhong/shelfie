@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Button, ConfirmSheet, Stack, Text } from "@/components/ui";
 import type { Store } from "@/domain/store";
 import { useAuth, useSignedInUser } from "@/features/auth";
-import { removeImage } from "@/features/media";
+import { removeImages } from "@/features/media";
 import { pluralize } from "@/lib/format";
 import { storeUrlLabel } from "@/lib/site";
 import { deleteStore, deleteStoresOf, useRefreshStorefront } from "./data";
@@ -22,16 +22,15 @@ export function DeleteSection({ store, productCount }: { store: Store; productCo
   const [confirming, setConfirming] = useState<"shop" | "account" | null>(null);
 
   async function removeShop() {
-    const photos = await deleteStore(store);
-    photos.forEach(removeImage);
+    await removeImages(await deleteStore(store));
     await refreshStorefront(store.slug);
     router.replace("/dashboard");
   }
 
   async function removeAccount() {
     await deleteAccount(async () => {
-      const photos = await deleteStoresOf(user.uid);
-      photos.forEach(removeImage);
+      // Awaited: once the account is gone, the photos can't be deleted.
+      await removeImages(await deleteStoresOf(user.uid));
       await refreshStorefront(store.slug);
     });
     router.replace("/");

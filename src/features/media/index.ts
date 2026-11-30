@@ -3,7 +3,14 @@
 export { pickShots } from "./find";
 export { generateProductPhoto } from "./generate";
 export { cropSquare, fitPhoto, squarePhoto, urlToBlob } from "./image";
-export { removeImage, saveProductImage, saveStoreLogo, saveStorePaymentQr, type PhotoOwner } from "./storage";
+export {
+  removeImage,
+  removeImages,
+  saveProductImage,
+  saveStoreLogo,
+  saveStorePaymentQr,
+  type PhotoOwner,
+} from "./storage";
 export { shrinkVideo } from "./shrink";
 export { useObjectUrl } from "./useObjectUrl";
 export { captureFrames, videoDuration } from "./video";
