@@ -8,7 +8,7 @@
 | **Demo video** | [Watch on Google Drive](https://drive.google.com/file/d/1121C3SGY_hcKigRCvEjE7dmbeG2JHVL6/view?usp=sharing) |
 | **Example shops** (no sign-in) | https://shelfie--project08-empty.asia-southeast1.hosted.app/templates |
 | **Challenge** | Google Cloud AI Builder Cup 2026 · Retail & Commerce: Intelligent Customer and Business Experiences |
-| **Team** | Double Shot, No Sugar |
+| **Team** | Double Shot, No Sugar: [Kimchhong Say](https://github.com/saykimchhong) (team leader) and [Angelo Prabajith](https://github.com/AngeloPrabajith) |
 
 [![Shelfie's landing page: "Your online shop, ready in 5 minutes."](docs/images/landing.jpg)](https://shelfie--project08-empty.asia-southeast1.hosted.app)
 
