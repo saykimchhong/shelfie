@@ -1,22 +1,59 @@
 # Shelfie
 
-**Film your shelf. Get a store.** A small seller records one walk-through video of their shop, saying prices out loud (or snaps a few photos, or types a list). Gemini turns it into a product list with prices and Khmer/Sinhala/Tamil/Thai labels. The seller checks it, and gets a shareable store link, `/<shop>` on the Shelfie site. Customers order through WhatsApp or LINE. Shelfie never handles payments.
+**Film your shelf. Get a store.** A small seller records one walk-through video of their shop, saying prices out loud (or snaps a few photos, or types a list). Gemini turns it into a product list with prices, categories and names in the shop's language: English, Khmer, Sinhala, Tamil, Thai or Hindi. The seller checks it, and gets a shareable store link, `/<shop>` on the Shelfie site. Customers order through WhatsApp or LINE. Shelfie never handles payments.
+
+| | |
+| --- | --- |
+| **Live app** | https://shelfie--project08-empty.asia-southeast1.hosted.app |
+| **Demo video** | [Watch on Google Drive](https://drive.google.com/file/d/1121C3SGY_hcKigRCvEjE7dmbeG2JHVL6/view?usp=sharing) |
+| **Example shops** (no sign-in) | https://shelfie--project08-empty.asia-southeast1.hosted.app/templates |
+| **Challenge** | Google Cloud AI Builder Cup 2026 · Retail & Commerce: Intelligent Customer and Business Experiences |
+| **Team** | Double Shot, No Sugar |
+
+[![Shelfie's landing page: "Your online shop, ready in 5 minutes."](docs/images/landing.jpg)](https://shelfie--project08-empty.asia-southeast1.hosted.app)
+
+**The problem:** the whole shop exists only on the shelf and in the seller's voice. Getting it online means typing every product one by one, often in English.
 
 **Who it's for:** small shops in Sri Lanka, Thailand and Cambodia that already sell through WhatsApp, Facebook, Instagram or LINE. Their pain is posting products one by one and answering "price?" and "do you have this?" all day. Shelfie gives them a catalog link to share anywhere. Orders arrive as a pre-filled WhatsApp/LINE message (with pickup or delivery), and the seller takes payment the way they already do, e.g. their own PromptPay or LankaQR code shown in the cart.
+
+## See it work
+
+| 1. Film the shelf | 2. Agents read it | 3. Check names and prices | 4. Share the shop |
+| --- | --- | --- | --- |
+| ![Film your shelf: record or upload a video, add photos, or type a list](docs/images/1-film.jpg) | ![Four steps shown live: watching your video, matching prices, checking your shelf, double-checking](docs/images/2-agents.jpg) | ![Found 6 products, each with an English name, a Sinhala name and a price in rupees](docs/images/3-review.jpg) | ![A fruit stall's shop in Sinhala, with two products in the cart and an order button](docs/images/4-shop.jpg) |
+
+Steps 1 to 3 are the app reading a short test clip of fruit with real Gemini: 6 products and 6 spoken prices, read in 6.9 seconds. Step 4 is our sample fruit stall.
 
 ## Google Cloud AI Builder Cup 2026
 
 Built by team **Double Shot, No Sugar**, one of the Top 50 finalists.
 
-- **Live app:** https://shelfie--project08-empty.asia-southeast1.hosted.app
-- **What we submitted:** the tag [`submission-2026-10-18`](https://github.com/saykimchhong/shelfie/tree/submission-2026-10-18) (commit `74a24d3`, pushed 18 Oct 2026, 18:02 UTC). Nothing else was pushed until 10 Nov.
-- **Since then (finalist and mentor phase):** releases v0.2.0 to v0.4.0 on `main` ([every change since the submission](https://github.com/saykimchhong/shelfie/compare/submission-2026-10-18...main)):
+- **First submission:** the tag [`submission-2026-10-18`](https://github.com/saykimchhong/shelfie/tree/submission-2026-10-18) (commit `74a24d3`, pushed 18 Oct 2026, 18:02 UTC). Nothing else was pushed until 10 Nov.
+- **Since then (finalist and mentor phase):** releases v0.2.0 to v0.8.0 on `main` ([every change since the submission](https://github.com/saykimchhong/shelfie/compare/submission-2026-10-18...main)):
   - Products from photos or a typed list, not only video, plus a Photo finder agent that picks each product's photo frame.
   - Shop types (shop, food, grocery, fashion, market, bakery) with their own templates, samples and wording, opening hours, sizes and colours, search, and half-kilo steps.
   - A fixed background colour per store, and each shop in its own language (English, Khmer, Sinhala, Tamil, Thai, Hindi), with English one tap away.
+  - Product names and categories in the shop's language, even when the label is in English or there's no label, and WhatsApp orders that reach the seller in that language.
+  - Prices in Indian rupees, next to dollars, riel, Sri Lankan rupees and baht.
   - A cart that survives a refresh, link-preview pictures, a printable QR poster, and the AI picking each product's unit and converting prices when the currency changes.
   - A shop assistant chat: the seller asks about their products or says what changed, and the assistant remembers the conversation. Nothing is saved until the seller taps Save.
+  - A landing page that shows how it works step by step, a light/dark switch, a privacy page, and smaller-phone fixes.
+  - Sellers can delete their shop or their whole account from Edit store.
   - One `ai usage` log line per AI call, to measure token use and cost.
+
+## Google services we use
+
+| Google service | What it does in Shelfie | Where |
+| --- | --- | --- |
+| **Gemini** (`gemini-3-flash-preview`) | Reads a video with its speech in one call, or photos, or a typed list, and returns structured products and prices. Also matches a restock to the shelf, picks product photos, and powers the shop assistant (text or voice) | `src/server/extraction/`, `src/server/updates/` |
+| **Gemini image models** | "Clean photo": cleans a product's frame up, or draws the product when the frame is wrong | `src/server/photos.ts` |
+| **Agent Development Kit (ADK)** for TypeScript | Runs the agent workflow, whose steps the seller watches live | `src/server/adk.ts`, `src/server/extraction/pipeline.ts` |
+| **Gemini Files API** | Holds the video while it's read; the app deletes it afterwards | `src/server/gemini.ts` |
+| **Firebase Authentication** | Google sign-in for sellers | `src/features/auth/` |
+| **Cloud Firestore** | Stores and products, with security rules as the access control | `firestore.rules`, `src/features/seller/data.ts` |
+| **Cloud Storage for Firebase** | Product photos, logos, payment QR codes | `storage.rules`, `src/features/media/storage.ts` |
+| **Firebase App Hosting** (on Cloud Run, Singapore) | Builds from GitHub and serves the app and its API | `apphosting.yaml` |
+| **Secret Manager** | Keeps the Gemini key | `apphosting.yaml` |
 
 ## Architecture
 
@@ -24,7 +61,7 @@ Built by team **Double Shot, No Sugar**, one of the Top 50 finalists.
 | --- | --- |
 | App | Next.js 16 (App Router), one deployment for every store |
 | Hosting | Firebase App Hosting, which builds from GitHub and runs on Cloud Run |
-| AI | A Google ADK agent pipeline on Gemini: Watcher → Price matcher → Shelf matcher → Checker (see [AI agents](#ai-agents)). The seller watches each agent's progress live while the video is read |
+| AI | A Google ADK agent workflow on Gemini: Watcher (or Photo reader, or List reader) → Price matcher → Shelf matcher → Checker, then a Photo finder; the shop assistant is its own Update reader (see [AI agents](#ai-agents)). The seller watches each step live while the video is read |
 | Data | Firestore (stores and products), with security rules as the access control |
 | Photos | Firebase Storage (product photos, logos, payment QR codes) |
 | Sign-in | Firebase Auth with Google |
@@ -60,6 +97,7 @@ Local values go in `.env.local` (never committed). On App Hosting, the Firebase 
 | `SHELFIE_AI` | Reading videos | `mock` (default: sample products, no AI cost) or `gemini` |
 | `GEMINI_API_KEY` | `SHELFIE_AI=gemini` | Server only. <https://aistudio.google.com/apikey> |
 | `GEMINI_MODEL` | Optional | Defaults to `gemini-3-flash-preview` |
+| `GEMINI_IMAGE_MODEL` | Optional | "Clean photo" tries this first, then `gemini-2.5-flash-image` and `gemini-3.1-flash-image` |
 | `GEMINI_THINKING` | Optional | How much the shelf agents think: `default`, `minimal`, `low` (default, ~5 s a video), `medium` or `high` |
 
 ### One-time Firebase setup
@@ -74,17 +112,17 @@ Local values go in `.env.local` (never committed). On App Hosting, the Firebase 
 
 No service-account key is needed anywhere. See [Security model](#security-model).
 
-## Mock first, real AI later
+## Live AI and mock mode
 
-The whole seller flow (film → check → photos → store) runs today without any AI cost. Each AI or storage piece sits behind one function, so going live means changing one place:
+**The live app runs on real Gemini:** `apphosting.yaml` sets `SHELFIE_AI=gemini`. Mock mode is for developing without AI cost, and is the default on a laptop. Each AI piece sits behind one function, so both run the same flow (film → check → photos → store):
 
-| Piece | Today | Go live by | Where |
+| Piece | Live (`SHELFIE_AI=gemini` + `GEMINI_API_KEY`) | Mock (`SHELFIE_AI=mock`) | Where |
 | --- | --- | --- | --- |
-| Video, photos or list → products | `SHELFIE_AI=mock`: the same agent pipeline, with sample products for the store's language and currency in place of the two Gemini steps (a typed list is read line by line) | `SHELFIE_AI=gemini` + `GEMINI_API_KEY` | `src/server/extraction/` |
-| Default product photo | Frame grabbed from the seller's own video, in the browser (free) | (already real) | `src/features/media/video.ts` |
-| Shop assistant (AI chat) | Mock: a few English patterns ("Milo 30", "rice sold out", "add eggs 4 each", "what is sold out?"); voice needs the real AI | `SHELFIE_AI=gemini`: the Update reader answers and reads typed or spoken messages in any shop language | `src/server/updates/` |
-| "Clean photo" (AI photo) | Mock: local canvas "studio shot" of that frame | Real AI: Gemini image model via `POST /api/photos`. Cleans the frame up, or draws the product from its name when the frame is wrong. Retries once when busy; on failure the seller keeps their photo and can try again | `src/server/photos.ts`, `src/features/media/generate.ts` |
-| Photo storage | Firebase Storage, `sellers/{uid}/stores/{slug}/…` (inline data URL only when no bucket is configured) | (already real) | `src/features/media/storage.ts` |
+| Video, photos or list → products | The agent workflow reads it with Gemini | The same workflow, with sample products for the store's language and currency in place of the two Gemini steps (a typed list is read line by line) | `src/server/extraction/` |
+| Shop assistant (chat) | The Update reader answers and reads typed or spoken messages in any shop language | A few English patterns ("Milo 30", "rice sold out", "add eggs 4 each", "what is sold out?"); no voice | `src/server/updates/` |
+| "Clean photo" | Gemini image model via `POST /api/photos`. Cleans the frame up, or draws the product from its name when the frame is wrong. Retries once when busy; on failure the seller keeps their photo and can try again | A local canvas "studio shot" of the frame | `src/server/photos.ts`, `src/features/media/generate.ts` |
+| Default product photo | Frame grabbed from the seller's own video, in the browser (free) | Same | `src/features/media/video.ts` |
+| Photo storage | Firebase Storage, `sellers/{uid}/stores/{slug}/…` (inline data URL only when no bucket is configured) | Same | `src/features/media/storage.ts` |
 
 The review screen shows a **Mock AI** badge when results come from the mock.
 
@@ -119,7 +157,7 @@ A store's look is `theme: { template, accent }`:
 - **Shop types** (`src/domain/shop.ts`): what the seller picks first, "What do you sell?". Each suggests a layout and color (both still changeable), gives the storefront its own banner and shapes (`data-style` in `StorefrontView.module.scss`: warm glow for food, leafy for markets, pastel and rounder for bakeries, quiet and sharp for fashion, a clean wash for groceries), previews its own sample goods (`src/domain/samples.ts`, local dishes and produce per shop language), tells the AI what kind of shop it's reading, and turns on what that business needs in the cart: a note per item (food, fashion, fresh market, bakery, each with its own hint, e.g. "less spicy" or "size 42, black") and when the customer wants it (food and bakery: as soon as possible, or a day and time). Both go into the WhatsApp/LINE message.
 - **Sizes and colours** (`sizes`, `colors` on a product): typed with commas in the product editor (always shown for fashion, one tap away for other shops, e.g. drink or cake sizes). On the storefront, "+" opens a chooser; each size and colour is its own cart line, and the message says "1 × Linen Shirt (Size M, Black)". Same price for every choice.
 - **Languages** (`src/domain/naming.ts`, `src/lib/words/`, `src/features/storefront/language.tsx`, `labels.ts`): the seller picks a **shop language** (stored as `labelLanguage`). Every product then has an English `name` and, in a shop that isn't English, a `localName` and `localCategory` in the shop's language: copied when printed on the product, otherwise the everyday local words; brand names are never translated (one rule for every AI reader and the shop assistant, in `naming.ts`). Every word on the storefront exists in English, Khmer, Sinhala, Tamil, Thai and Hindi (`en.ts` is the list; the others must match it, and `words.test.ts` checks they do). The page opens in the shop's language, and the picker offers only that and English (none for English shops); the choice is remembered on the customer's phone, and a choice this shop doesn't offer is ignored. Each product shows one name, in the language being read; when several products share a local name, the English name sits under it, and the cart and order message add it in brackets. The WhatsApp/LINE order message is always in the shop's language, because the seller reads it. The shop's name and description are the seller's text and are not translated. The seller dashboard is English only.
-- **Units per product** (`unit` on a product, `PRICE_UNIT_GUIDE` in `src/domain/product.ts`): the AI picks each, kg, bunch or pack for every product it reads (video, photos, list, Quick update), from what was said or written, else from how shops normally sell it. One shelf can mix them. The seller can change it in the review list and the product editor. There is no shop-wide unit setting.
+- **Units per product** (`unit` on a product, `PRICE_UNIT_GUIDE` in `src/domain/product.ts`): the AI picks each, kg, bunch or pack for every product it reads (video, photos, list, shop assistant), from what was said or written, else from how shops normally sell it. One shelf can mix them. The seller can change it in the review list and the product editor. There is no shop-wide unit setting.
 - **Changing currency** (`src/domain/currency.ts`, `src/server/rates.ts`): picking another currency in Edit store converts every price at today's rate (a free daily feed, cached for hours, with built-in rates as the fallback) and rounds it the way shops price (฿53, 6,200៛, $1.45, ₹45). Store and prices are saved in one batch. The seller can untick it to keep the numbers.
 - **Saved cart** (`src/features/storefront/savedCart.ts`): the cart lives in the customer's browser per shop, so a refresh or a trip to WhatsApp doesn't empty it. It's forgotten after 3 days, or 30 minutes after the order was sent. Sold-out products and sizes no longer offered drop out of it.
 - **Link previews and QR code** (`src/server/shareImage.ts`, `src/features/seller/qr.ts`): `/<shop>/share-image` draws the shop's first product photos as a small JPEG for WhatsApp, LINE and Facebook previews (no text, so no fonts). The dashboard's "QR code" button makes a sheet to print or save for the counter.
@@ -171,12 +209,13 @@ src/
     updates/            Shop assistant: chat by text or voice → check the changes → save
     media/              Browser-only: video frames, photo compression, AI photos, photo storage
     theme/              ThemePicker (layout + color) and PhonePreview
-    storefront/         Public store view in 3 templates, cart, order bar
+    storefront/         Public store view in 6 templates, cart, order bar
   domain/               Zod schemas + types (store, product, theme, extraction, agents) + sample shops
   lib/                  Pure helpers (env, format, palette, contact links, site URLs, NDJSON streams), storefront words in six languages (words/) + Firebase client
   server/               server-only: token verification, Gemini + ADK helpers, extraction agents, cached reads, actions
   styles/               Tokens, mixins, globals
 scripts/                Dev tools (record-watch.mts)
+docs/images/            Screenshots in this README
 firestore.rules         The real access control (data)
 storage.rules           Photo uploads: sellers write only under their own uid
 ```
